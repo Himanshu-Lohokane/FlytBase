@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/events", label: "Events" },
   { href: "/alerts", label: "Alerts" },
   { href: "/ask", label: "Ask the Agent" },
+  { href: "/analyze", label: "Analyze Your Video" },
 ];
 
 export default function Nav() {

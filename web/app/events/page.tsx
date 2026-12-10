@@ -11,7 +11,8 @@ export default function EventsPage() {
         <h1 className="text-xl font-semibold text-text-primary">Entity Events</h1>
         <p className="mt-1 text-sm text-text-muted">
           Frame-level sightings aggregated into entities &mdash; recurring vehicles/people are grouped with every
-          occurrence (enter/exit time + zone), e.g. &ldquo;blue Ford F150 entered twice today&rdquo;.
+          occurrence (enter/exit time + zone), e.g. &ldquo;blue Ford F150 entered twice today&rdquo;. Built from the
+          demo day&rsquo;s frames (mix of real video + authored scenarios &mdash; see Overview).
         </p>
       </div>
 

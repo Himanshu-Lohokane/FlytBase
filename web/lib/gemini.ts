@@ -61,6 +61,37 @@ export async function generateText(
   return extractText(data);
 }
 
+export async function analyzeImageBase64(
+  base64Jpeg: string,
+  prompt: string,
+  systemInstruction?: string
+): Promise<string> {
+  const payload: any = {
+    contents: [
+      {
+        role: "user",
+        parts: [{ text: prompt }, { inline_data: { mime_type: "image/jpeg", data: base64Jpeg } }],
+      },
+    ],
+    generationConfig: { temperature: 0.1 },
+  };
+  if (systemInstruction) payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+  const data = await postWithRetry(
+    (model) => `${BASE_URL}/${model}:generateContent?key=${apiKey()}`,
+    payload
+  );
+  return extractText(data);
+}
+
+export function parseJsonLoose(text: string): any {
+  let cleaned = text.trim();
+  if (cleaned.startsWith("```")) {
+    cleaned = cleaned.split("```")[1];
+    if (cleaned.startsWith("json")) cleaned = cleaned.slice(4);
+  }
+  return JSON.parse(cleaned.trim());
+}
+
 export async function embedText(text: string): Promise<number[]> {
   const data = await postWithRetry(
     () => `${BASE_URL}/${EMBED_MODEL}:embedContent?key=${apiKey()}`,
