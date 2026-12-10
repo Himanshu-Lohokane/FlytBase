@@ -1,0 +1,1321 @@
+{
+  "property": {
+    "name": "Meadowview Residence",
+    "home_lat": 19.1197,
+    "home_lon": 72.9052,
+    "date": "2026-12-09"
+  },
+  "frames": [
+    {
+      "frame_id": "P1-00",
+      "patrol_id": "P1",
+      "timestamp": "2026-12-09T06:05:00",
+      "zone": "backyard",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "An empty backyard lawn with visible dew on the grass under dawn light.",
+        "objects": [],
+        "people_count": 0,
+        "vehicle_count": 0,
+        "behavior": "none",
+        "lighting": "dusk"
+      }
+    },
+    {
+      "frame_id": "P1-01",
+      "patrol_id": "P1",
+      "timestamp": "2026-12-09T06:05:45",
+      "zone": "perimeter_east",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "A cat crosses the lawn near the intact perimeter fence line.",
+        "objects": [
+          {
+            "category": "animal",
+            "subtype": "cat",
+            "color": null,
+            "make_model_guess": null
+          }
+        ],
+        "people_count": 0,
+        "vehicle_count": 0,
+        "behavior": "walking",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P1-02",
+      "patrol_id": "P1",
+      "timestamp": "2026-12-09T06:06:30",
+      "zone": "perimeter_west",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "Sprinklers are running on the lawn in the perimeter west zone with no people or vehicles visible.",
+        "objects": [],
+        "people_count": 0,
+        "vehicle_count": 0,
+        "behavior": "none",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P2-00",
+      "patrol_id": "P2",
+      "timestamp": "2026-12-09T09:10:00",
+      "zone": "main_gate",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "Main gate is closed with the driveway beyond it empty and no vehicles present.",
+        "objects": [],
+        "people_count": 0,
+        "vehicle_count": 0,
+        "behavior": "none",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P2-01",
+      "patrol_id": "P2",
+      "timestamp": "2026-12-09T09:15:30",
+      "zone": "driveway",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "A blue Ford F150 pickup truck enters the driveway and parks near the garage with the driver remaining inside.",
+        "objects": [
+          {
+            "category": "vehicle",
+            "subtype": "pickup truck",
+            "color": "blue",
+            "make_model_guess": "Ford F150"
+          },
+          {
+            "category": "person",
+            "subtype": "driver in cab",
+            "color": null,
+            "make_model_guess": null
+          }
+        ],
+        "people_count": 1,
+        "vehicle_count": 1,
+        "behavior": "parking",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P2-02",
+      "patrol_id": "P2",
+      "timestamp": "2026-12-09T09:17:00",
+      "zone": "driveway",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "A delivery person in a brown uniform exits a blue Ford F150, carries a package to the front porch, and rings the doorbell.",
+        "objects": [
+          {
+            "category": "person",
+            "subtype": "delivery person in brown uniform",
+            "color": "brown",
+            "make_model_guess": null
+          },
+          {
+            "category": "vehicle",
+            "subtype": "pickup truck",
+            "color": "blue",
+            "make_model_guess": "Ford F150"
+          }
+        ],
+        "people_count": 1,
+        "vehicle_count": 1,
+        "behavior": "delivering a package to the porch",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P2-03",
+      "patrol_id": "P2",
+      "timestamp": "2026-12-09T09:20:15",
+      "zone": "driveway",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "A blue Ford F150 pickup truck reverses out of the driveway and departs through the main gate.",
+        "objects": [
+          {
+            "category": "vehicle",
+            "subtype": "pickup truck",
+            "color": "blue",
+            "make_model_guess": "Ford F150"
+          }
+        ],
+        "people_count": 0,
+        "vehicle_count": 1,
+        "behavior": "reversing out and departing",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P3-00",
+      "patrol_id": "P3",
+      "timestamp": "2026-12-09T12:00:00",
+      "zone": "front_porch",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "A mail carrier on foot approaches the front porch, deposits mail in the mailbox, and departs.",
+        "objects": [
+          {
+            "category": "person",
+            "subtype": "mail carrier",
+            "color": null,
+            "make_model_guess": null
+          }
+        ],
+        "people_count": 1,
+        "vehicle_count": 0,
+        "behavior": "walking toward and away from the porch",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P3-01",
+      "patrol_id": "P3",
+      "timestamp": "2026-12-09T12:03:30",
+      "zone": "backyard",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "A landscaper in the backyard is mowing the lawn with a push mower.",
+        "objects": [
+          {
+            "category": "person",
+            "subtype": "landscaper",
+            "color": null,
+            "make_model_guess": null
+          }
+        ],
+        "people_count": 1,
+        "vehicle_count": 0,
+        "behavior": "mowing the lawn with a push mower",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P4-00",
+      "patrol_id": "P4",
+      "timestamp": "2026-12-09T14:32:00",
+      "zone": "garage",
+      "source": "real_video",
+      "image_file": "P4_60.jpg",
+      "vlm": {
+        "caption": "Low-angle view of an underground parking garage with an overhead gate on the left and illuminated concrete ceiling structures in the background.",
+        "objects": [],
+        "people_count": 0,
+        "vehicle_count": 0,
+        "behavior": "none",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P4-01",
+      "patrol_id": "P4",
+      "timestamp": "2026-12-09T14:32:08",
+      "zone": "garage",
+      "source": "real_video",
+      "image_file": "P4_240.jpg",
+      "vlm": {
+        "caption": "An empty underground parking garage is visible under artificial lighting.",
+        "objects": [],
+        "people_count": 0,
+        "vehicle_count": 0,
+        "behavior": "none",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P4-02",
+      "patrol_id": "P4",
+      "timestamp": "2026-12-09T14:32:16",
+      "zone": "garage",
+      "source": "real_video",
+      "image_file": "P4_420.jpg",
+      "vlm": {
+        "caption": "An empty underground parking garage with concrete pillars and overhead lighting.",
+        "objects": [],
+        "people_count": 0,
+        "vehicle_count": 0,
+        "behavior": "none",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P4-03",
+      "patrol_id": "P4",
+      "timestamp": "2026-12-09T14:32:24",
+      "zone": "garage",
+      "source": "real_video",
+      "image_file": "P4_600.jpg",
+      "vlm": {
+        "caption": "Low-angle view of an underground parking garage with no visible people or vehicles.",
+        "objects": [],
+        "people_count": 0,
+        "vehicle_count": 0,
+        "behavior": "none",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P4-04",
+      "patrol_id": "P4",
+      "timestamp": "2026-12-09T14:32:32",
+      "zone": "garage",
+      "source": "real_video",
+      "image_file": "P4_780.jpg",
+      "vlm": {
+        "caption": "Low-angle view of an underground parking garage with no visible people or vehicles.",
+        "objects": [],
+        "people_count": 0,
+        "vehicle_count": 0,
+        "behavior": "none",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P4-05",
+      "patrol_id": "P4",
+      "timestamp": "2026-12-09T14:32:40",
+      "zone": "garage",
+      "source": "real_video",
+      "image_file": "P4_960.jpg",
+      "vlm": {
+        "caption": "A low-angle view of an empty concrete parking garage interior with overhead lights.",
+        "objects": [],
+        "people_count": 0,
+        "vehicle_count": 0,
+        "behavior": "none",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P4-06",
+      "patrol_id": "P4",
+      "timestamp": "2026-12-09T14:32:47",
+      "zone": "garage",
+      "source": "real_video",
+      "image_file": "P4_1140.jpg",
+      "vlm": {
+        "caption": "Low-angle view showing an empty concrete parking garage interior illuminated by overhead fluorescent lighting.",
+        "objects": [],
+        "people_count": 0,
+        "vehicle_count": 0,
+        "behavior": "none",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P4-07",
+      "patrol_id": "P4",
+      "timestamp": "2026-12-09T14:32:53",
+      "zone": "garage",
+      "source": "real_video",
+      "image_file": "P4_1320.jpg",
+      "vlm": {
+        "caption": "Low-angle view of an underground parking garage with a closed security gate on the left and illuminated concrete ceiling overhead.",
+        "objects": [],
+        "people_count": 0,
+        "vehicle_count": 0,
+        "behavior": "none",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P4-08",
+      "patrol_id": "P4",
+      "timestamp": "2026-12-09T14:32:58",
+      "zone": "garage",
+      "source": "real_video",
+      "image_file": "P4_1400.jpg",
+      "vlm": {
+        "caption": "Low-angle view of an underground parking garage with an overhead gate on the left and illuminated fluorescent lighting along the ceiling.",
+        "objects": [],
+        "people_count": 0,
+        "vehicle_count": 0,
+        "behavior": "none",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P5-00",
+      "patrol_id": "P5",
+      "timestamp": "2026-12-09T16:40:10",
+      "zone": "driveway",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "A blue Ford F150 pickup truck pulls into the driveway and parks near the garage.",
+        "objects": [
+          {
+            "category": "vehicle",
+            "subtype": "pickup truck",
+            "color": "blue",
+            "make_model_guess": "Ford F150"
+          }
+        ],
+        "people_count": 0,
+        "vehicle_count": 1,
+        "behavior": "parking near the garage",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P5-01",
+      "patrol_id": "P5",
+      "timestamp": "2026-12-09T16:45:00",
+      "zone": "driveway",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "A person stands near a truck in the driveway, loading a toolbox into the truck bed.",
+        "objects": [
+          {
+            "category": "person",
+            "subtype": "driver in work clothing",
+            "color": null,
+            "make_model_guess": null
+          },
+          {
+            "category": "vehicle",
+            "subtype": "pickup truck",
+            "color": null,
+            "make_model_guess": null
+          }
+        ],
+        "people_count": 1,
+        "vehicle_count": 1,
+        "behavior": "loading a toolbox into the truck bed",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P5-02",
+      "patrol_id": "P5",
+      "timestamp": "2026-12-09T16:50:40",
+      "zone": "main_gate",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "A blue Ford F150 pickup truck departs through the main gate, heading out onto the street.",
+        "objects": [
+          {
+            "category": "vehicle",
+            "subtype": "pickup truck",
+            "color": "blue",
+            "make_model_guess": "Ford F150"
+          }
+        ],
+        "people_count": 0,
+        "vehicle_count": 1,
+        "behavior": "departing through the gate",
+        "lighting": "day"
+      }
+    },
+    {
+      "frame_id": "P6-00",
+      "patrol_id": "P6",
+      "timestamp": "2026-12-09T20:00:00",
+      "zone": "front_porch",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "The illuminated front porch is empty with the door closed during a quiet evening.",
+        "objects": [],
+        "people_count": 0,
+        "vehicle_count": 0,
+        "behavior": "none",
+        "lighting": "night"
+      }
+    },
+    {
+      "frame_id": "P6-01",
+      "patrol_id": "P6",
+      "timestamp": "2026-12-09T20:03:20",
+      "zone": "main_gate",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "Main gate is closed and locked with the street outside quiet and one car passing by without stopping.",
+        "objects": [
+          {
+            "category": "vehicle",
+            "subtype": "sedan",
+            "color": null,
+            "make_model_guess": null
+          }
+        ],
+        "people_count": 0,
+        "vehicle_count": 1,
+        "behavior": "passing by on the road without stopping",
+        "lighting": "night"
+      }
+    },
+    {
+      "frame_id": "P7-00",
+      "patrol_id": "P7",
+      "timestamp": "2026-12-09T22:35:00",
+      "zone": "perimeter_west",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "A dark-colored sedan is parked outside the perimeter fence with its headlights and engine off.",
+        "objects": [
+          {
+            "category": "vehicle",
+            "subtype": "sedan",
+            "color": "dark",
+            "make_model_guess": null
+          }
+        ],
+        "people_count": 0,
+        "vehicle_count": 1,
+        "behavior": "parked still",
+        "lighting": "night"
+      }
+    },
+    {
+      "frame_id": "P7-01",
+      "patrol_id": "P7",
+      "timestamp": "2026-12-09T22:38:40",
+      "zone": "perimeter_west",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "Two people exit a parked sedan and walk toward the perimeter fence line, stopping near the fence.",
+        "objects": [
+          {
+            "category": "vehicle",
+            "subtype": "sedan",
+            "color": null,
+            "make_model_guess": null
+          },
+          {
+            "category": "person",
+            "subtype": "person",
+            "color": null,
+            "make_model_guess": null
+          },
+          {
+            "category": "person",
+            "subtype": "person",
+            "color": null,
+            "make_model_guess": null
+          }
+        ],
+        "people_count": 2,
+        "vehicle_count": 1,
+        "behavior": "walking toward and standing near the perimeter fence",
+        "lighting": "night"
+      }
+    },
+    {
+      "frame_id": "P7-02",
+      "patrol_id": "P7",
+      "timestamp": "2026-12-09T22:44:10",
+      "zone": "perimeter_west",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "Two people stand near the fence line in the west perimeter zone at night.",
+        "objects": [
+          {
+            "category": "person",
+            "subtype": "person standing near fence",
+            "color": null,
+            "make_model_guess": null
+          },
+          {
+            "category": "person",
+            "subtype": "person looking over fence",
+            "color": null,
+            "make_model_guess": null
+          }
+        ],
+        "people_count": 2,
+        "vehicle_count": 0,
+        "behavior": "standing still",
+        "lighting": "night"
+      }
+    },
+    {
+      "frame_id": "P7-03",
+      "patrol_id": "P7",
+      "timestamp": "2026-12-09T22:47:50",
+      "zone": "perimeter_west",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "Two people walk back to a sedan and drive away in the perimeter west zone at night.",
+        "objects": [
+          {
+            "category": "person",
+            "subtype": "person in dark clothing",
+            "color": "dark",
+            "make_model_guess": null
+          },
+          {
+            "category": "person",
+            "subtype": "person in dark clothing",
+            "color": "dark",
+            "make_model_guess": null
+          },
+          {
+            "category": "vehicle",
+            "subtype": "sedan",
+            "color": null,
+            "make_model_guess": null
+          }
+        ],
+        "people_count": 2,
+        "vehicle_count": 1,
+        "behavior": "walking to the sedan and driving away",
+        "lighting": "night"
+      }
+    },
+    {
+      "frame_id": "P8-00",
+      "patrol_id": "P8",
+      "timestamp": "2026-12-10T00:10:05",
+      "zone": "main_gate",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "A person in a dark hoodie is standing near the main gate.",
+        "objects": [
+          {
+            "category": "person",
+            "subtype": "person in dark hoodie",
+            "color": "dark",
+            "make_model_guess": null
+          }
+        ],
+        "people_count": 1,
+        "vehicle_count": 0,
+        "behavior": "standing still",
+        "lighting": "night"
+      }
+    },
+    {
+      "frame_id": "P8-01",
+      "patrol_id": "P8",
+      "timestamp": "2026-12-10T00:15:40",
+      "zone": "main_gate",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "A person in a dark hoodie is pacing slowly back and forth near the main gate.",
+        "objects": [
+          {
+            "category": "person",
+            "subtype": "person in dark hoodie",
+            "color": "dark",
+            "make_model_guess": null
+          }
+        ],
+        "people_count": 1,
+        "vehicle_count": 0,
+        "behavior": "pacing slowly back and forth",
+        "lighting": "night"
+      }
+    },
+    {
+      "frame_id": "P8-02",
+      "patrol_id": "P8",
+      "timestamp": "2026-12-10T00:22:15",
+      "zone": "main_gate",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "A person in a dark hoodie stands near the main gate.",
+        "objects": [
+          {
+            "category": "person",
+            "subtype": "person in dark hoodie",
+            "color": "dark",
+            "make_model_guess": null
+          }
+        ],
+        "people_count": 1,
+        "vehicle_count": 0,
+        "behavior": "standing still",
+        "lighting": "night"
+      }
+    },
+    {
+      "frame_id": "P8-03",
+      "patrol_id": "P8",
+      "timestamp": "2026-12-10T00:29:50",
+      "zone": "main_gate",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "A person in a dark hoodie walks away from the main gate down the street out of view.",
+        "objects": [
+          {
+            "category": "person",
+            "subtype": "person in dark hoodie",
+            "color": "dark",
+            "make_model_guess": null
+          }
+        ],
+        "people_count": 1,
+        "vehicle_count": 0,
+        "behavior": "walking away",
+        "lighting": "night"
+      }
+    },
+    {
+      "frame_id": "P9-00",
+      "patrol_id": "P9",
+      "timestamp": "2026-12-10T03:00:00",
+      "zone": "backyard",
+      "source": "synthetic",
+      "image_file": null,
+      "vlm": {
+        "caption": "Backyard is quiet and empty with illumination provided by a motion-sensor light.",
+        "objects": [],
+        "people_count": 0,
+        "vehicle_count": 0,
+        "behavior": "none",
+        "lighting": "night"
+      }
+    }
+  ],
+  "telemetry": [
+    {
+      "patrol_id": "P1",
+      "timestamp": "2026-12-09T06:05:00",
+      "zone": "backyard",
+      "lat": 19.119568,
+      "lon": 72.905296,
+      "alt_m": 16.6,
+      "battery_pct": 100.0,
+      "speed_mps": 3.4,
+      "heading_deg": 48
+    },
+    {
+      "patrol_id": "P1",
+      "timestamp": "2026-12-09T06:05:45",
+      "zone": "perimeter_east",
+      "lat": 19.119945,
+      "lon": 72.905382,
+      "alt_m": 22.0,
+      "battery_pct": 97.0,
+      "speed_mps": 0.6,
+      "heading_deg": 222
+    },
+    {
+      "patrol_id": "P1",
+      "timestamp": "2026-12-09T06:06:30",
+      "zone": "perimeter_west",
+      "lat": 19.119447,
+      "lon": 72.90499,
+      "alt_m": 22.2,
+      "battery_pct": 94.0,
+      "speed_mps": 0.7,
+      "heading_deg": 289
+    },
+    {
+      "patrol_id": "P2",
+      "timestamp": "2026-12-09T09:10:00",
+      "zone": "main_gate",
+      "lat": 19.119868,
+      "lon": 72.905005,
+      "alt_m": 12.2,
+      "battery_pct": 94.0,
+      "speed_mps": 0.7,
+      "heading_deg": 299
+    },
+    {
+      "patrol_id": "P2",
+      "timestamp": "2026-12-09T09:15:30",
+      "zone": "driveway",
+      "lat": 19.119796,
+      "lon": 72.905069,
+      "alt_m": 8.6,
+      "battery_pct": 92.7,
+      "speed_mps": 3.5,
+      "heading_deg": 148
+    },
+    {
+      "patrol_id": "P2",
+      "timestamp": "2026-12-09T09:17:00",
+      "zone": "driveway",
+      "lat": 19.119797,
+      "lon": 72.905052,
+      "alt_m": 10.2,
+      "battery_pct": 91.3,
+      "speed_mps": 2.5,
+      "heading_deg": 349
+    },
+    {
+      "patrol_id": "P2",
+      "timestamp": "2026-12-09T09:20:15",
+      "zone": "driveway",
+      "lat": 19.119787,
+      "lon": 72.905053,
+      "alt_m": 10.4,
+      "battery_pct": 90.0,
+      "speed_mps": 1.8,
+      "heading_deg": 280
+    },
+    {
+      "patrol_id": "P3",
+      "timestamp": "2026-12-09T12:00:00",
+      "zone": "front_porch",
+      "lat": 19.119703,
+      "lon": 72.905132,
+      "alt_m": 8.1,
+      "battery_pct": 90.0,
+      "speed_mps": 2.9,
+      "heading_deg": 218
+    },
+    {
+      "patrol_id": "P3",
+      "timestamp": "2026-12-09T12:03:30",
+      "zone": "backyard",
+      "lat": 19.119561,
+      "lon": 72.905299,
+      "alt_m": 19.3,
+      "battery_pct": 81.0,
+      "speed_mps": 1.8,
+      "heading_deg": 127
+    },
+    {
+      "patrol_id": "P4",
+      "timestamp": "2026-12-09T14:32:00",
+      "zone": "garage",
+      "lat": 19.119758,
+      "lon": 72.90509,
+      "alt_m": 8.2,
+      "battery_pct": 81.0,
+      "speed_mps": 2.3,
+      "heading_deg": 175
+    },
+    {
+      "patrol_id": "P4",
+      "timestamp": "2026-12-09T14:32:08",
+      "zone": "garage",
+      "lat": 19.119759,
+      "lon": 72.905092,
+      "alt_m": 9.4,
+      "battery_pct": 80.4,
+      "speed_mps": 0.9,
+      "heading_deg": 214
+    },
+    {
+      "patrol_id": "P4",
+      "timestamp": "2026-12-09T14:32:16",
+      "zone": "garage",
+      "lat": 19.119737,
+      "lon": 72.905094,
+      "alt_m": 9.3,
+      "battery_pct": 79.8,
+      "speed_mps": 2.0,
+      "heading_deg": 342
+    },
+    {
+      "patrol_id": "P4",
+      "timestamp": "2026-12-09T14:32:24",
+      "zone": "garage",
+      "lat": 19.119733,
+      "lon": 72.905102,
+      "alt_m": 8.9,
+      "battery_pct": 79.1,
+      "speed_mps": 3.4,
+      "heading_deg": 174
+    },
+    {
+      "patrol_id": "P4",
+      "timestamp": "2026-12-09T14:32:32",
+      "zone": "garage",
+      "lat": 19.119758,
+      "lon": 72.905104,
+      "alt_m": 8.2,
+      "battery_pct": 78.5,
+      "speed_mps": 2.1,
+      "heading_deg": 47
+    },
+    {
+      "patrol_id": "P4",
+      "timestamp": "2026-12-09T14:32:40",
+      "zone": "garage",
+      "lat": 19.119768,
+      "lon": 72.905099,
+      "alt_m": 8.5,
+      "battery_pct": 77.9,
+      "speed_mps": 0.7,
+      "heading_deg": 359
+    },
+    {
+      "patrol_id": "P4",
+      "timestamp": "2026-12-09T14:32:47",
+      "zone": "garage",
+      "lat": 19.119742,
+      "lon": 72.905103,
+      "alt_m": 8.5,
+      "battery_pct": 77.2,
+      "speed_mps": 2.1,
+      "heading_deg": 197
+    },
+    {
+      "patrol_id": "P4",
+      "timestamp": "2026-12-09T14:32:53",
+      "zone": "garage",
+      "lat": 19.119765,
+      "lon": 72.905094,
+      "alt_m": 9.3,
+      "battery_pct": 76.6,
+      "speed_mps": 1.7,
+      "heading_deg": 312
+    },
+    {
+      "patrol_id": "P4",
+      "timestamp": "2026-12-09T14:32:58",
+      "zone": "garage",
+      "lat": 19.119735,
+      "lon": 72.905082,
+      "alt_m": 8.8,
+      "battery_pct": 76.0,
+      "speed_mps": 1.0,
+      "heading_deg": 126
+    },
+    {
+      "patrol_id": "P5",
+      "timestamp": "2026-12-09T16:40:10",
+      "zone": "driveway",
+      "lat": 19.119796,
+      "lon": 72.905065,
+      "alt_m": 8.7,
+      "battery_pct": 76.0,
+      "speed_mps": 2.1,
+      "heading_deg": 281
+    },
+    {
+      "patrol_id": "P5",
+      "timestamp": "2026-12-09T16:45:00",
+      "zone": "driveway",
+      "lat": 19.119791,
+      "lon": 72.905035,
+      "alt_m": 9.8,
+      "battery_pct": 72.5,
+      "speed_mps": 2.4,
+      "heading_deg": 212
+    },
+    {
+      "patrol_id": "P5",
+      "timestamp": "2026-12-09T16:50:40",
+      "zone": "main_gate",
+      "lat": 19.119869,
+      "lon": 72.905007,
+      "alt_m": 11.6,
+      "battery_pct": 69.0,
+      "speed_mps": 1.3,
+      "heading_deg": 42
+    },
+    {
+      "patrol_id": "P6",
+      "timestamp": "2026-12-09T20:00:00",
+      "zone": "front_porch",
+      "lat": 19.119706,
+      "lon": 72.905156,
+      "alt_m": 7.5,
+      "battery_pct": 69.0,
+      "speed_mps": 3.4,
+      "heading_deg": 93
+    },
+    {
+      "patrol_id": "P6",
+      "timestamp": "2026-12-09T20:03:20",
+      "zone": "main_gate",
+      "lat": 19.119841,
+      "lon": 72.90498,
+      "alt_m": 11.8,
+      "battery_pct": 64.0,
+      "speed_mps": 1.8,
+      "heading_deg": 289
+    },
+    {
+      "patrol_id": "P7",
+      "timestamp": "2026-12-09T22:35:00",
+      "zone": "perimeter_west",
+      "lat": 19.119468,
+      "lon": 72.905008,
+      "alt_m": 22.0,
+      "battery_pct": 64.0,
+      "speed_mps": 2.7,
+      "heading_deg": 346
+    },
+    {
+      "patrol_id": "P7",
+      "timestamp": "2026-12-09T22:38:40",
+      "zone": "perimeter_west",
+      "lat": 19.11946,
+      "lon": 72.904998,
+      "alt_m": 23.1,
+      "battery_pct": 62.0,
+      "speed_mps": 3.8,
+      "heading_deg": 348
+    },
+    {
+      "patrol_id": "P7",
+      "timestamp": "2026-12-09T22:44:10",
+      "zone": "perimeter_west",
+      "lat": 19.119462,
+      "lon": 72.904996,
+      "alt_m": 21.7,
+      "battery_pct": 60.0,
+      "speed_mps": 0.9,
+      "heading_deg": 324
+    },
+    {
+      "patrol_id": "P7",
+      "timestamp": "2026-12-09T22:47:50",
+      "zone": "perimeter_west",
+      "lat": 19.119446,
+      "lon": 72.904988,
+      "alt_m": 23.5,
+      "battery_pct": 58.0,
+      "speed_mps": 2.0,
+      "heading_deg": 56
+    },
+    {
+      "patrol_id": "P8",
+      "timestamp": "2026-12-10T00:10:05",
+      "zone": "main_gate",
+      "lat": 19.119854,
+      "lon": 72.904984,
+      "alt_m": 12.2,
+      "battery_pct": 58.0,
+      "speed_mps": 2.4,
+      "heading_deg": 186
+    },
+    {
+      "patrol_id": "P8",
+      "timestamp": "2026-12-10T00:15:40",
+      "zone": "main_gate",
+      "lat": 19.119855,
+      "lon": 72.904983,
+      "alt_m": 11.1,
+      "battery_pct": 56.0,
+      "speed_mps": 1.8,
+      "heading_deg": 324
+    },
+    {
+      "patrol_id": "P8",
+      "timestamp": "2026-12-10T00:22:15",
+      "zone": "main_gate",
+      "lat": 19.11984,
+      "lon": 72.904994,
+      "alt_m": 11.6,
+      "battery_pct": 54.0,
+      "speed_mps": 0.9,
+      "heading_deg": 249
+    },
+    {
+      "patrol_id": "P8",
+      "timestamp": "2026-12-10T00:29:50",
+      "zone": "main_gate",
+      "lat": 19.11987,
+      "lon": 72.904999,
+      "alt_m": 12.0,
+      "battery_pct": 52.0,
+      "speed_mps": 0.8,
+      "heading_deg": 52
+    },
+    {
+      "patrol_id": "P9",
+      "timestamp": "2026-12-10T03:00:00",
+      "zone": "backyard",
+      "lat": 19.119544,
+      "lon": 72.905291,
+      "alt_m": 19.0,
+      "battery_pct": 18.0,
+      "speed_mps": 1.1,
+      "heading_deg": 11
+    }
+  ],
+  "events": [
+    {
+      "event_id": "E001",
+      "description": "brown delivery person in brown uniform",
+      "category": "person",
+      "occurrences": [
+        {
+          "enter_time": "2026-12-09T09:15:30",
+          "exit_time": "2026-12-09T09:17:00",
+          "zone": "driveway",
+          "frame_ids": [
+            "P2-01",
+            "P2-02"
+          ],
+          "duration_minutes": 1.5
+        }
+      ],
+      "total_occurrences": 1,
+      "first_seen": "2026-12-09T09:15:30",
+      "last_seen": "2026-12-09T09:17:00"
+    },
+    {
+      "event_id": "E002",
+      "description": "blue Ford F150",
+      "category": "vehicle",
+      "occurrences": [
+        {
+          "enter_time": "2026-12-09T09:15:30",
+          "exit_time": "2026-12-09T09:20:15",
+          "zone": "driveway",
+          "frame_ids": [
+            "P2-01",
+            "P2-02",
+            "P2-03"
+          ],
+          "duration_minutes": 4.8
+        },
+        {
+          "enter_time": "2026-12-09T16:40:10",
+          "exit_time": "2026-12-09T16:50:40",
+          "zone": "main_gate",
+          "frame_ids": [
+            "P5-00",
+            "P5-01",
+            "P5-02"
+          ],
+          "duration_minutes": 10.5
+        }
+      ],
+      "total_occurrences": 2,
+      "first_seen": "2026-12-09T09:15:30",
+      "last_seen": "2026-12-09T16:50:40"
+    },
+    {
+      "event_id": "E003",
+      "description": "mail carrier",
+      "category": "person",
+      "occurrences": [
+        {
+          "enter_time": "2026-12-09T12:00:00",
+          "exit_time": "2026-12-09T12:00:00",
+          "zone": "front_porch",
+          "frame_ids": [
+            "P3-00"
+          ],
+          "duration_minutes": 0.0
+        }
+      ],
+      "total_occurrences": 1,
+      "first_seen": "2026-12-09T12:00:00",
+      "last_seen": "2026-12-09T12:00:00"
+    },
+    {
+      "event_id": "E004",
+      "description": "landscaper",
+      "category": "person",
+      "occurrences": [
+        {
+          "enter_time": "2026-12-09T12:03:30",
+          "exit_time": "2026-12-09T12:03:30",
+          "zone": "backyard",
+          "frame_ids": [
+            "P3-01"
+          ],
+          "duration_minutes": 0.0
+        }
+      ],
+      "total_occurrences": 1,
+      "first_seen": "2026-12-09T12:03:30",
+      "last_seen": "2026-12-09T12:03:30"
+    },
+    {
+      "event_id": "E005",
+      "description": "driver in work clothing",
+      "category": "person",
+      "occurrences": [
+        {
+          "enter_time": "2026-12-09T16:45:00",
+          "exit_time": "2026-12-09T16:45:00",
+          "zone": "driveway",
+          "frame_ids": [
+            "P5-01"
+          ],
+          "duration_minutes": 0.0
+        }
+      ],
+      "total_occurrences": 1,
+      "first_seen": "2026-12-09T16:45:00",
+      "last_seen": "2026-12-09T16:45:00"
+    },
+    {
+      "event_id": "E006",
+      "description": "sedan",
+      "category": "vehicle",
+      "occurrences": [
+        {
+          "enter_time": "2026-12-09T20:03:20",
+          "exit_time": "2026-12-09T20:03:20",
+          "zone": "main_gate",
+          "frame_ids": [
+            "P6-01"
+          ],
+          "duration_minutes": 0.0
+        }
+      ],
+      "total_occurrences": 1,
+      "first_seen": "2026-12-09T20:03:20",
+      "last_seen": "2026-12-09T20:03:20"
+    },
+    {
+      "event_id": "E007",
+      "description": "dark sedan",
+      "category": "vehicle",
+      "occurrences": [
+        {
+          "enter_time": "2026-12-09T22:35:00",
+          "exit_time": "2026-12-09T22:47:50",
+          "zone": "perimeter_west",
+          "frame_ids": [
+            "P7-00",
+            "P7-01",
+            "P7-03"
+          ],
+          "duration_minutes": 12.8
+        }
+      ],
+      "total_occurrences": 1,
+      "first_seen": "2026-12-09T22:35:00",
+      "last_seen": "2026-12-09T22:47:50"
+    },
+    {
+      "event_id": "E008",
+      "description": "dark person in dark clothing",
+      "category": "person",
+      "occurrences": [
+        {
+          "enter_time": "2026-12-09T22:38:40",
+          "exit_time": "2026-12-09T22:47:50",
+          "zone": "perimeter_west",
+          "frame_ids": [
+            "P7-01",
+            "P7-01",
+            "P7-02",
+            "P7-02",
+            "P7-03",
+            "P7-03"
+          ],
+          "duration_minutes": 9.2
+        }
+      ],
+      "total_occurrences": 1,
+      "first_seen": "2026-12-09T22:38:40",
+      "last_seen": "2026-12-09T22:47:50"
+    },
+    {
+      "event_id": "E009",
+      "description": "dark person in dark hoodie",
+      "category": "person",
+      "occurrences": [
+        {
+          "enter_time": "2026-12-10T00:10:05",
+          "exit_time": "2026-12-10T00:29:50",
+          "zone": "main_gate",
+          "frame_ids": [
+            "P8-00",
+            "P8-01",
+            "P8-02",
+            "P8-03"
+          ],
+          "duration_minutes": 19.8
+        }
+      ],
+      "total_occurrences": 1,
+      "first_seen": "2026-12-10T00:10:05",
+      "last_seen": "2026-12-10T00:29:50"
+    }
+  ],
+  "alerts": [
+    {
+      "alert_id": "A003",
+      "type": "suspicious_vehicle",
+      "severity": "critical",
+      "timestamp": "2026-12-09T22:35:00",
+      "zone": "perimeter_west",
+      "message": "Unrecognized vehicle (dark sedan) near perimeter west after hours, 22:35-22:47.",
+      "recommended_action": "Flag for security review; cross-check against visitor/vehicle allowlist.",
+      "related_frame_ids": [
+        "P7-00",
+        "P7-01",
+        "P7-03"
+      ]
+    },
+    {
+      "alert_id": "A001",
+      "type": "loitering",
+      "severity": "critical",
+      "timestamp": "2026-12-09T22:38:40",
+      "zone": "perimeter_west",
+      "message": "Person loitering near perimeter west, first seen 22:38, still present at 22:47 (9 min).",
+      "recommended_action": "Review live feed; consider dispatching notification to resident/security if still present.",
+      "related_frame_ids": [
+        "P7-01",
+        "P7-01",
+        "P7-02",
+        "P7-02",
+        "P7-03",
+        "P7-03"
+      ]
+    },
+    {
+      "alert_id": "A004",
+      "type": "perimeter_night_activity",
+      "severity": "critical",
+      "timestamp": "2026-12-09T22:38:40",
+      "zone": "perimeter_west",
+      "message": "2 unidentified person(s) near perimeter west at night, 22:38-22:47.",
+      "recommended_action": "Review footage immediately; this is a perimeter zone with no scheduled visitor activity.",
+      "related_frame_ids": [
+        "P7-01",
+        "P7-02",
+        "P7-03"
+      ]
+    },
+    {
+      "alert_id": "A002",
+      "type": "loitering",
+      "severity": "critical",
+      "timestamp": "2026-12-10T00:10:05",
+      "zone": "main_gate",
+      "message": "Person loitering near main gate, first seen 00:10, still present at 00:29 (20 min).",
+      "recommended_action": "Review live feed; consider dispatching notification to resident/security if still present.",
+      "related_frame_ids": [
+        "P8-00",
+        "P8-01",
+        "P8-02",
+        "P8-03"
+      ]
+    },
+    {
+      "alert_id": "A005",
+      "type": "telemetry_safety",
+      "severity": "warning",
+      "timestamp": "2026-12-10T03:00:00",
+      "zone": "backyard",
+      "message": "Drone returned from patrol P9 with low battery (18%).",
+      "recommended_action": "Inspect battery health; consider shortening or rescheduling the next patrol.",
+      "related_frame_ids": []
+    }
+  ],
+  "video_summary": "The video shows a static, low-angle view of an empty underground parking garage illuminated by overhead lights throughout the duration of the clip.",
+  "daily_narrative": "Good day. Your property experienced a mix of routine daytime activities and notable nighttime security events. Daytime hours proceeded normally with standard deliveries arriving at 09:15 and 12:00, lawn maintenance occurring in the backyard at 12:03, and authorized work being completed via a blue Ford F150 truck departing at 16:50. Routine wildlife and automated systems operated as expected during the early morning. However, late-night hours required critical security intervention starting at 22:35 when a dark sedan parked outside the perimeter west zone and two unidentified individuals approached and stood near your fence until departing at 22:47. Furthermore, a suspicious individual in a dark hoodie actively loitered and paced back and forth near your main gate from 00:10 until 00:29 before walking away down the street. Please review the perimeter west and main gate camera footage regarding these late-night visitors, and note that drone patrol P9 returned with a low battery of 18 percent requiring dock maintenance."
+}

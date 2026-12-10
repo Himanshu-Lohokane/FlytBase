@@ -1,0 +1,34 @@
+# secrets
+.env
+.env.local
+.env.*.local
+pipeline/.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# node
+node_modules/
+web/.next/
+web/out/
+web/scripts/shots/
+web/dev_log*.txt
+
+# raw video + intermediate pipeline artifacts (large/redundant; the published
+# copy the web app actually reads lives in web/data/ and web/public/frames/)
+pipeline/data/raw_video.mp4
+pipeline/data/frames/
+pipeline/data/output/
+pipeline/data/build_log.txt
+pipeline/data/frames_test/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# local tool config
+.claude/
