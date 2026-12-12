@@ -161,9 +161,9 @@
   <rect x="140" y="896" width="1220" height="130" rx="12" fill="#1a1a19" stroke="#2c2c2a" stroke-width="1"/>
   <text x="164" y="924" font-size="13" font-weight="700" fill="#ffffff">Why one implementation, not two</text>
   <text x="164" y="946" font-size="11.5" fill="#c3c2b7">Perception (probabilistic, LLM-based) only ever produces facts; alerting (deterministic, plain code) is the only place a verdict is made - so "alert</text>
-  <text x="164" y="964" font-size="11.5" fill="#c3c2b7">raised at midnight" is something you can unit-test. An earlier version of this ran the offline builder in Python and the live path in TypeScript,</text>
-  <text x="164" y="982" font-size="11.5" fill="#c3c2b7">reimplementing the same prompt/aggregation/alert logic twice - a bug fixed in one language could silently survive in the other. Both entry points</text>
-  <text x="164" y="1000" font-size="11.5" fill="#c3c2b7">now call the exact same web/lib/ modules; only the input source (a pre-recorded scenario vs. an uploaded file) and the cadence (batch vs. per-request) differ.</text>
+  <text x="164" y="964" font-size="11.5" fill="#c3c2b7">raised at midnight" is something you can unit-test. Both entry points call the exact same web/lib/ modules - one perception prompt, one</text>
+  <text x="164" y="982" font-size="11.5" fill="#c3c2b7">entity-aggregation algorithm, one set of alert rules - so a fix applies everywhere at once. Only the input source (a pre-recorded scenario vs.</text>
+  <text x="164" y="1000" font-size="11.5" fill="#c3c2b7">an uploaded file) and the cadence (batch vs. per-request) differ.</text>
 </svg>
 </body>
 </html>

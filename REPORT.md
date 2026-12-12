@@ -3,7 +3,6 @@
 FlytBase Agentic AI Engineer Assignment · Himanshu Lohokane
 
 **Live app:** https://flyt-base-eight.vercel.app/
-**Repo:** this one (private; see `README.md` for setup/run instructions)
 
 ---
 
@@ -57,7 +56,7 @@ uploaded clip.
 
 **Storage.** At this scale (32 frames/day, one property) a JSON bundle is the database for the offline
 day, and `localStorage` is the store for a live upload. No infrastructure, trivially inspectable. §7
-covers where this breaks at scale; §9 covers the multi-user version of the same gap.
+covers where this breaks at scale.
 
 **Alerting rules**, all over structured facts, none of them calling an LLM:
 - `ruleLoitering` - person occurrence past a time threshold, stricter when the frame's own lighting
@@ -255,7 +254,6 @@ Built with Claude Code.
 
 - Real entity re-identification via appearance embeddings instead of text-signature matching
 - Edge pre-filtering before the VLM call for continuous-feed scale
-- Shared database (Postgres / Vercel KV) for uploaded-video results instead of per-browser `localStorage`
 - Push notifications for critical alerts
 - Human-in-the-loop false-alarm feedback on critical alerts
 - Multi-property / multi-drone dashboard view
