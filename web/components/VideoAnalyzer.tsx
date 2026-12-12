@@ -55,7 +55,7 @@ export default function VideoAnalyzer() {
   const [summary, setSummary] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
-  const [saveState, setSaveState] = useState<"idle" | "saved" | "failed">("idle");
+  const [saveState, setSaveState] = useState<"idle" | "saved" | "saved-no-thumbnails" | "failed">("idle");
   const [existingUpload] = useState<UserUpload | null>(() => getUserUpload());
 
   function frameCountFor(durationSeconds: number): number {
@@ -177,7 +177,7 @@ export default function VideoAnalyzer() {
           events,
           alerts,
         });
-        setSaveState(result.ok ? "saved" : "failed");
+        setSaveState(!result.ok ? "failed" : result.thumbnailsDropped ? "saved-no-thumbnails" : "saved");
         return current;
       });
 
@@ -257,21 +257,23 @@ export default function VideoAnalyzer() {
       {status === "done" && (
         <div
           className={`rounded-lg border p-4 text-sm ${
-            saveState === "saved"
-              ? "border-status-good/40 bg-status-good/10 text-text-secondary"
-              : "border-status-critical/40 bg-status-critical/10 text-status-critical"
+            saveState === "failed"
+              ? "border-status-critical/40 bg-status-critical/10 text-status-critical"
+              : "border-status-good/40 bg-status-good/10 text-text-secondary"
           }`}
         >
-          {saveState === "saved" ? (
+          {saveState === "failed" ? (
+            "Could not save this result locally (storage quota exceeded) - results below are still viewable on this page, but won't appear elsewhere."
+          ) : (
             <>
               Merged into your dashboard for this browser session &mdash; check{" "}
               <Link href="/" className="text-series-blue hover:underline">Overview</Link>,{" "}
               <Link href="/logs" className="text-series-blue hover:underline">Frame Log</Link>,{" "}
-              <Link href="/events" className="text-series-blue hover:underline">Events</Link>, or{" "}
-              <Link href="/alerts" className="text-series-blue hover:underline">Alerts</Link>.
+              <Link href="/events" className="text-series-blue hover:underline">Events</Link>,{" "}
+              <Link href="/alerts" className="text-series-blue hover:underline">Alerts</Link>, or{" "}
+              <Link href="/ask" className="text-series-blue hover:underline">Ask the Agent</Link>.
+              {saveState === "saved-no-thumbnails" && " (Thumbnails were too large to store alongside the analysis, so frame images won't show elsewhere, but captions, entities, and alerts did save.)"}
             </>
-          ) : (
-            "Could not save this result locally (storage quota exceeded) - results below are still viewable on this page."
           )}
         </div>
       )}

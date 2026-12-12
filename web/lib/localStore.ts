@@ -33,15 +33,29 @@ export function getUserUpload(): UserUpload | null {
   }
 }
 
-export function saveUserUpload(upload: UserUpload): { ok: true } | { ok: false; error: string } {
+export function saveUserUpload(
+  upload: UserUpload
+): { ok: true; thumbnailsDropped: boolean } | { ok: false; error: string } {
   if (typeof window === "undefined") return { ok: false, error: "no window" };
   try {
     window.localStorage.setItem(KEY, JSON.stringify(upload));
-    return { ok: true };
-  } catch (e: any) {
-    // most likely QuotaExceededError - a long/high-res clip's thumbnails can
-    // exceed localStorage's ~5-10MB per-origin limit
-    return { ok: false, error: e?.message ?? "storage quota exceeded" };
+    return { ok: true, thumbnailsDropped: false };
+  } catch {
+    // most likely QuotaExceededError - a long/high-res clip's base64
+    // thumbnails can exceed localStorage's ~5-10MB per-origin limit. The
+    // captions/objects/events/alerts are what Events/Alerts/Ask the Agent
+    // actually need, so retry without the image bytes rather than losing
+    // the whole analysis over a storage quota on thumbnails alone.
+    try {
+      const withoutThumbnails: UserUpload = {
+        ...upload,
+        frames: upload.frames.map((f) => ({ ...f, thumbnail_data_url: undefined })),
+      };
+      window.localStorage.setItem(KEY, JSON.stringify(withoutThumbnails));
+      return { ok: true, thumbnailsDropped: true };
+    } catch (e2: any) {
+      return { ok: false, error: e2?.message ?? "storage quota exceeded" };
+    }
   }
 }
 

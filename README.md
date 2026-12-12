@@ -194,8 +194,10 @@ redeploys it automatically. The only required environment variable on Vercel is 
   (enter/exit time, zone, duration).
 - **Alerts** — the alerts the rule engine raised, with severity and a recommended action.
 - **Ask the Agent** — natural-language Q&A over the demo day (e.g. "show all truck events", "was
-  there any alert at night?"). Answers are grounded in the actual indexed data via retrieval, not
-  freely generated.
+  there any alert at night?") plus, if you've analyzed a video on this browser, that too ("what did
+  you find in the video I uploaded?"). The client sends the local upload's data along with the
+  question, since the server side has no access to your browser's `localStorage` otherwise. Answers
+  are grounded in the actual indexed/uploaded data via retrieval, not freely generated.
 - **Analyze Your Video** — upload any video file; it's sampled client-side into frames (scaled to the
   clip's length, not a fixed count), each sent to Gemini vision for a real analysis, with entities and
   loitering/recurrence alerts computed the same way the demo day's are. Results merge live into the

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getUserUpload } from "@/lib/localStore";
 
 type Msg = { role: "user" | "agent"; text: string };
 
@@ -9,6 +10,7 @@ const SUGGESTIONS = [
   "Show all truck events",
   "Was there any alert at night?",
   "Summarize everything that happened today",
+  "What did you find in the video I uploaded?",
 ];
 
 export default function ChatClient() {
@@ -22,10 +24,26 @@ export default function ChatClient() {
     setInput("");
     setLoading(true);
     try {
+      // /api/chat runs server-side and has no access to this browser's
+      // localStorage, so any uploaded video's data has to be sent up
+      // explicitly - otherwise the agent can only ever see the demo day.
+      const upload = getUserUpload();
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question }),
+        body: JSON.stringify({
+          question,
+          // strip the base64 thumbnails - the agent needs captions/objects,
+          // not image bytes, and this keeps the request small
+          localUpload: upload
+            ? {
+                sourceName: upload.sourceName,
+                frames: upload.frames.map(({ thumbnail_data_url, ...f }) => f),
+                events: upload.events,
+                alerts: upload.alerts,
+              }
+            : null,
+        }),
       });
       const data = await res.json();
       setMessages((m) => [
@@ -57,7 +75,8 @@ export default function ChatClient() {
         {messages.length === 0 && (
           <div className="text-sm text-text-muted">
             Ask anything about today&rsquo;s patrol &mdash; the agent answers using the full frame log, entity
-            events, and alerts from today, not just the last question.
+            events, and alerts from today, plus anything you&rsquo;ve analyzed on this browser via Analyze
+            Your Video, not just the last question.
           </div>
         )}
         {messages.map((m, i) => (

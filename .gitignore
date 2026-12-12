@@ -26,6 +26,9 @@ pipeline/data/output/
 pipeline/data/build_log.txt
 pipeline/data/frames_test/
 
+# stray local test videos dropped at the repo root
+/*.mp4
+
 # OS
 .DS_Store
 Thumbs.db
