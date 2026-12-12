@@ -4,33 +4,31 @@ import { useMemo, useState } from "react";
 import type { Frame } from "@/lib/types";
 import FrameCard from "./FrameCard";
 import { zoneLabel } from "@/lib/format";
+import { useUserUpload } from "@/lib/useUserUpload";
+import { mergeFrames } from "@/lib/mergeUpload";
+import { filterByZone, filterByTime, filterByObjectKeyword } from "@/lib/indexing";
 
-export default function FrameLogClient({ frames, zones }: { frames: Frame[]; zones: string[] }) {
+export default function FrameLogClient({ frames: serverFrames, zones: serverZones }: { frames: Frame[]; zones: string[] }) {
+  const upload = useUserUpload();
+  const frames = useMemo(
+    () => mergeFrames(serverFrames, upload).sort((a, b) => a.timestamp.localeCompare(b.timestamp)),
+    [serverFrames, upload]
+  );
+  const zones = useMemo(
+    () => (upload ? Array.from(new Set([...serverZones, ...upload.frames.map((f) => f.zone)])) : serverZones),
+    [serverZones, upload]
+  );
   const [zone, setZone] = useState("all");
   const [keyword, setKeyword] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
 
   const filtered = useMemo(() => {
-    return frames.filter((f) => {
-      if (zone !== "all" && f.zone !== zone) return false;
-      const time = f.timestamp.slice(11, 16);
-      if (from && time < from) return false;
-      if (to && time > to) return false;
-      if (keyword.trim()) {
-        const kw = keyword.trim().toLowerCase();
-        const hay = [
-          f.vlm.caption,
-          f.vlm.behavior,
-          ...f.vlm.objects.flatMap((o) => [o.category, o.subtype, o.color, o.make_model_guess]),
-        ]
-          .filter(Boolean)
-          .join(" ")
-          .toLowerCase();
-        if (!hay.includes(kw)) return false;
-      }
-      return true;
-    });
+    let result = frames;
+    if (zone !== "all") result = filterByZone(result, zone);
+    result = filterByTime(result, from || undefined, to || undefined);
+    result = filterByObjectKeyword(result, keyword);
+    return result;
   }, [frames, zone, keyword, from, to]);
 
   return (

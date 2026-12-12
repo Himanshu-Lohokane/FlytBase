@@ -41,3 +41,19 @@ export interface VlmOutput {
 export function perceptionPrompt(timestampSeconds: number): string {
   return `This image is one frame sampled at ${timestampSeconds.toFixed(1)}s into an uploaded video. Produce the JSON object described in your instructions.`;
 }
+
+// Used by the offline dataset builder for authored/synthetic frames - same
+// system instruction and JSON schema as the image path above, so a frame
+// backed by a real photo and one backed by a text seed are structured
+// identically downstream.
+export function syntheticFramePrompt(zone: string, time: string, seed: string): string {
+  return (
+    `Zone: ${zone}\nTime: ${time}\n` +
+    `Observation (reported by the patrol log, treat as ground truth of what the camera saw): ${seed}\n\n` +
+    "Produce the JSON object described in your instructions."
+  );
+}
+
+export function imageFramePrompt(zone: string, time: string): string {
+  return `Zone: ${zone}\nTime: ${time}\nThis image is one frame from the patrol camera. Produce the JSON object described in your instructions.`;
+}

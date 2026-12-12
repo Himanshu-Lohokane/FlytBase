@@ -8,7 +8,7 @@
 </style>
 </head>
 <body>
-<svg id="dia" width="1500" height="960" viewBox="0 0 1500 960" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<svg id="dia" width="1500" height="1060" viewBox="0 0 1500 1060" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0L10 5L0 10z" fill="#898781"/>
@@ -19,162 +19,151 @@
     <marker id="arrow-aqua" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0L10 5L0 10z" fill="#199e70"/>
     </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#d95926"/>
+    </marker>
   </defs>
 
-  <rect x="0" y="0" width="1500" height="960" fill="#0d0d0d"/>
+  <rect x="0" y="0" width="1500" height="1060" fill="#0d0d0d"/>
 
   <!-- Title -->
   <text x="40" y="46" font-size="26" font-weight="700" fill="#ffffff">Drone Security Analyst Agent — Architecture &amp; Data Flow</text>
-  <text x="40" y="72" font-size="14" fill="#c3c2b7">Offline batch perception/alerting (Python) hands off a static bundle to a read-mostly dashboard (Next.js/Vercel), with two separate live paths</text>
+  <text x="40" y="72" font-size="14" fill="#c3c2b7">One TypeScript implementation (web/lib/) used by two entry points - an offline builder and a live upload path - not two parallel pipelines</text>
 
-  <!-- ============ LANE A: OFFLINE BATCH PIPELINE ============ -->
-  <rect x="30" y="100" width="1440" height="260" rx="14" fill="none" stroke="#2c2c2a" stroke-width="1.5" stroke-dasharray="6 5"/>
-  <text x="54" y="130" font-size="15" font-weight="700" fill="#3987e5">OFFLINE BATCH PIPELINE — pipeline/ (Python, run once per day/video)</text>
+  <!-- ============ SHARED CORE ============ -->
+  <rect x="140" y="104" width="1220" height="150" rx="14" fill="#3987e5" fill-opacity="0.10" stroke="#3987e5" stroke-width="2"/>
+  <text x="166" y="132" font-size="15" font-weight="700" fill="#3987e5">SHARED CORE — web/lib/ (TypeScript, ONE implementation, used by both paths below)</text>
 
-  <!-- Box template: 220 wide, 108 tall, 5 boxes -->
-  <!-- box 1 -->
   <g>
-    <rect x="54" y="155" width="210" height="110" rx="10" fill="none" stroke="#898781" stroke-width="1.25"/>
-    <text x="159" y="182" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Inputs</text>
-    <text x="159" y="204" text-anchor="middle" font-size="11.5" fill="#c3c2b7">simulated telemetry</text>
-    <text x="159" y="220" text-anchor="middle" font-size="11.5" fill="#c3c2b7">+ real video frames</text>
-    <text x="159" y="236" text-anchor="middle" font-size="11.5" fill="#c3c2b7">+ authored text seeds</text>
-    <text x="159" y="252" text-anchor="middle" font-size="10.5" fill="#898781">scenario.py</text>
+    <rect x="166" y="150" width="270" height="86" rx="10" fill="none" stroke="#898781" stroke-width="1.25"/>
+    <text x="301" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">gemini.ts / perception.ts</text>
+    <text x="301" y="196" text-anchor="middle" font-size="11" fill="#c3c2b7">vision + text + embeddings,</text>
+    <text x="301" y="212" text-anchor="middle" font-size="11" fill="#c3c2b7">one JSON schema, facts only</text>
+  </g>
+  <g>
+    <rect x="466" y="150" width="270" height="86" rx="10" fill="none" stroke="#898781" stroke-width="1.25"/>
+    <text x="601" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">aggregate.ts</text>
+    <text x="601" y="196" text-anchor="middle" font-size="11" fill="#c3c2b7">sightings → occurrences →</text>
+    <text x="601" y="212" text-anchor="middle" font-size="11" fill="#c3c2b7">events, deterministic</text>
+  </g>
+  <g>
+    <rect x="766" y="150" width="270" height="86" rx="10" fill="none" stroke="#898781" stroke-width="1.25"/>
+    <text x="901" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">alertRules.ts</text>
+    <text x="901" y="196" text-anchor="middle" font-size="11" fill="#c3c2b7">loitering · suspicious vehicle ·</text>
+    <text x="901" y="212" text-anchor="middle" font-size="11" fill="#c3c2b7">perimeter-night · battery safety</text>
+  </g>
+  <g>
+    <rect x="1066" y="150" width="270" height="86" rx="10" fill="none" stroke="#898781" stroke-width="1.25"/>
+    <text x="1201" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">indexing.ts</text>
+    <text x="1201" y="196" text-anchor="middle" font-size="11" fill="#c3c2b7">filter by time/zone/keyword,</text>
+    <text x="1201" y="212" text-anchor="middle" font-size="11" fill="#c3c2b7">semantic search (embeddings)</text>
   </g>
 
-  <!-- box 2 -->
+  <!-- connectors down to the two entry points -->
+  <path d="M450 254 V300" stroke="#3987e5" stroke-width="1.5" fill="none" marker-end="url(#arrow-blue)"/>
+  <path d="M1050 254 V300" stroke="#3987e5" stroke-width="1.5" fill="none" marker-end="url(#arrow-blue)"/>
+  <text x="450" y="292" text-anchor="middle" font-size="10.5" fill="#898781">calls the core</text>
+  <text x="1050" y="292" text-anchor="middle" font-size="10.5" fill="#898781">calls the core</text>
+
+  <!-- ============ TWO ENTRY POINTS ============ -->
+  <rect x="140" y="310" width="630" height="230" rx="14" fill="none" stroke="#2c2c2a" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="164" y="340" font-size="14" font-weight="700" fill="#199e70">ENTRY POINT 1 — OFFLINE (run locally, not on Vercel)</text>
+  <text x="164" y="358" font-size="11" fill="#898781">npm run build:dataset &middot; scripts/build-dataset.ts</text>
+
   <g>
-    <rect x="304" y="155" width="220" height="110" rx="10" fill="#3987e5" fill-opacity="0.12" stroke="#3987e5" stroke-width="2"/>
-    <text x="414" y="182" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Gemini Perception</text>
-    <text x="414" y="204" text-anchor="middle" font-size="11.5" fill="#c3c2b7">vision + text → one</text>
-    <text x="414" y="220" text-anchor="middle" font-size="11.5" fill="#c3c2b7">structured JSON per frame</text>
-    <text x="414" y="236" text-anchor="middle" font-size="11.5" fill="#c3c2b7">(facts only, no verdicts)</text>
-    <text x="414" y="252" text-anchor="middle" font-size="10.5" fill="#898781">perceive.py · gemini_client.py</text>
+    <rect x="164" y="374" width="270" height="92" rx="10" fill="none" stroke="#898781" stroke-width="1.25"/>
+    <text x="299" y="400" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">scenario.ts + pre-extracted</text>
+    <text x="299" y="418" text-anchor="middle" font-size="11" fill="#c3c2b7">real-video JPEGs under</text>
+    <text x="299" y="434" text-anchor="middle" font-size="11" fill="#c3c2b7">web/public/frames/ + telemetry.ts</text>
   </g>
-
-  <!-- box 3 -->
   <g>
-    <rect x="564" y="155" width="220" height="110" rx="10" fill="none" stroke="#898781" stroke-width="1.25"/>
-    <text x="674" y="182" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Entity Aggregation</text>
-    <text x="674" y="204" text-anchor="middle" font-size="11.5" fill="#c3c2b7">sightings → occurrences</text>
-    <text x="674" y="220" text-anchor="middle" font-size="11.5" fill="#c3c2b7">→ events ("F150 seen 2×")</text>
-    <text x="674" y="236" text-anchor="middle" font-size="11.5" fill="#c3c2b7">deterministic, no LLM</text>
-    <text x="674" y="252" text-anchor="middle" font-size="10.5" fill="#898781">events.py</text>
+    <rect x="474" y="374" width="270" height="92" rx="10" fill="#199e70" fill-opacity="0.12" stroke="#199e70" stroke-width="2"/>
+    <text x="609" y="400" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">writes bundle.json +</text>
+    <text x="609" y="418" text-anchor="middle" font-size="11" fill="#c3c2b7">embeddings.json to</text>
+    <text x="609" y="434" text-anchor="middle" font-size="11" fill="#c3c2b7">web/data/ (the hand-off)</text>
   </g>
+  <path d="M434 420 H472" stroke="#199e70" stroke-width="1.5" fill="none" marker-end="url(#arrow-aqua)"/>
 
-  <!-- box 4 -->
+  <rect x="800" y="310" width="560" height="230" rx="14" fill="none" stroke="#2c2c2a" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="824" y="340" font-size="14" font-weight="700" fill="#d95926">ENTRY POINT 2 — LIVE ("Analyze Your Video")</text>
+  <text x="824" y="358" font-size="11" fill="#898781">web/components/VideoAnalyzer.tsx</text>
+
   <g>
-    <rect x="824" y="155" width="220" height="110" rx="10" fill="#e66767" fill-opacity="0.12" stroke="#e66767" stroke-width="2"/>
-    <text x="934" y="182" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Alert Rules</text>
-    <text x="934" y="204" text-anchor="middle" font-size="11.5" fill="#c3c2b7">loitering · suspicious vehicle</text>
-    <text x="934" y="220" text-anchor="middle" font-size="11.5" fill="#c3c2b7">perimeter-night · low battery</text>
-    <text x="934" y="236" text-anchor="middle" font-size="11.5" fill="#c3c2b7">deterministic, unit-tested</text>
-    <text x="934" y="252" text-anchor="middle" font-size="10.5" fill="#898781">alert_rules.py</text>
+    <rect x="824" y="374" width="240" height="92" rx="10" fill="none" stroke="#898781" stroke-width="1.25"/>
+    <text x="944" y="400" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">browser canvas:</text>
+    <text x="944" y="418" text-anchor="middle" font-size="11" fill="#c3c2b7">sample frames from an</text>
+    <text x="944" y="434" text-anchor="middle" font-size="11" fill="#c3c2b7">uploaded file, client-side</text>
   </g>
-
-  <!-- box 5 -->
   <g>
-    <rect x="1084" y="155" width="220" height="110" rx="10" fill="none" stroke="#898781" stroke-width="1.25"/>
-    <text x="1194" y="182" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Index Builder</text>
-    <text x="1194" y="204" text-anchor="middle" font-size="11.5" fill="#c3c2b7">embeds every caption</text>
-    <text x="1194" y="220" text-anchor="middle" font-size="11.5" fill="#c3c2b7">(gemini-embedding-001)</text>
-    <text x="1194" y="236" text-anchor="middle" font-size="11.5" fill="#c3c2b7">for semantic search</text>
-    <text x="1194" y="252" text-anchor="middle" font-size="10.5" fill="#898781">indexing.py</text>
+    <rect x="1094" y="374" width="240" height="92" rx="10" fill="#d95926" fill-opacity="0.12" stroke="#d95926" stroke-width="2"/>
+    <text x="1214" y="400" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">/api/analyze-frame</text>
+    <text x="1214" y="418" text-anchor="middle" font-size="11" fill="#c3c2b7">one Gemini call per frame -</text>
+    <text x="1214" y="434" text-anchor="middle" font-size="11" fill="#c3c2b7">stays under serverless limits</text>
   </g>
+  <path d="M1064 420 H1092" stroke="#d95926" stroke-width="1.5" fill="none" marker-end="url(#arrow-orange)"/>
 
-  <!-- arrows lane A -->
-  <path d="M264 210 H302" stroke="#898781" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
-  <path d="M524 210 H562" stroke="#898781" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
-  <path d="M784 210 H822" stroke="#898781" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
-  <path d="M1044 210 H1082" stroke="#898781" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
-
-  <!-- orchestrator note -->
-  <text x="54" y="340" font-size="11.5" fill="#898781">orchestrated end to end by build_dataset.py, which writes the hand-off artifact below</text>
-
-  <!-- ============ HAND-OFF ARTIFACT ============ -->
-  <rect x="540" y="392" width="420" height="84" rx="10" fill="#1baf7a" fill-opacity="0.12" stroke="#199e70" stroke-width="2"/>
-  <text x="750" y="420" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Hand-off: static data bundle</text>
-  <text x="750" y="440" text-anchor="middle" font-size="11.5" fill="#c3c2b7">bundle.json · embeddings.json · frame JPEGs</text>
-  <text x="750" y="458" text-anchor="middle" font-size="10.5" fill="#898781">web/data/ + web/public/frames/</text>
-
-  <path d="M1194 265 V300 H750 V390" stroke="#199e70" stroke-width="1.5" fill="none" marker-end="url(#arrow-aqua)"/>
-
-  <!-- ============ LANE B: ONLINE SERVING ============ -->
-  <rect x="30" y="510" width="900" height="290" rx="14" fill="none" stroke="#2c2c2a" stroke-width="1.5" stroke-dasharray="6 5"/>
-  <text x="54" y="540" font-size="15" font-weight="700" fill="#9085e9">ONLINE SERVING — web/ (Next.js on Vercel, read-mostly)</text>
-
-  <path d="M750 476 V570" stroke="#199e70" stroke-width="1.5" fill="none" marker-end="url(#arrow-aqua)"/>
-
-  <!-- dashboard box -->
   <g>
-    <rect x="54" y="585" width="300" height="130" rx="10" fill="#9085e9" fill-opacity="0.12" stroke="#9085e9" stroke-width="2"/>
-    <text x="204" y="612" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Dashboard (Server Components)</text>
-    <text x="204" y="636" text-anchor="middle" font-size="11.5" fill="#c3c2b7">Overview · Frame Log</text>
-    <text x="204" y="654" text-anchor="middle" font-size="11.5" fill="#c3c2b7">Events · Alerts</text>
-    <text x="204" y="672" text-anchor="middle" font-size="11.5" fill="#c3c2b7">reads bundle.json via fs,</text>
-    <text x="204" y="688" text-anchor="middle" font-size="11.5" fill="#c3c2b7">no client-side loading state</text>
+    <rect x="824" y="478" width="510" height="48" rx="10" fill="none" stroke="#898781" stroke-width="1.25"/>
+    <text x="1079" y="507" text-anchor="middle" font-size="12" fill="#ffffff">results merged client-side into localStorage, this browser only</text>
   </g>
+  <path d="M944 466 V476" stroke="#d95926" stroke-width="1.5" fill="none" marker-end="url(#arrow-orange)"/>
+  <path d="M1214 466 V476" stroke="#d95926" stroke-width="1.5" fill="none" marker-end="url(#arrow-orange)"/>
 
-  <!-- chat api box -->
-  <g>
-    <rect x="404" y="585" width="260" height="130" rx="10" fill="#3987e5" fill-opacity="0.12" stroke="#3987e5" stroke-width="2"/>
-    <text x="534" y="612" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">/api/chat (RAG)</text>
-    <text x="534" y="636" text-anchor="middle" font-size="11.5" fill="#c3c2b7">embed question → cosine</text>
-    <text x="534" y="654" text-anchor="middle" font-size="11.5" fill="#c3c2b7">search top-k frames +</text>
-    <text x="534" y="672" text-anchor="middle" font-size="11.5" fill="#c3c2b7">all events/alerts → one</text>
-    <text x="534" y="688" text-anchor="middle" font-size="11.5" fill="#c3c2b7">grounded Gemini answer</text>
-  </g>
+  <!-- ============ ONLINE SERVING ============ -->
+  <path d="M609 466 V600" stroke="#199e70" stroke-width="1.5" fill="none" marker-end="url(#arrow-aqua)"/>
+  <path d="M1079 526 V600" stroke="#d95926" stroke-width="1.5" fill="none" marker-end="url(#arrow-orange)"/>
 
-  <!-- browser/user box for ask -->
-  <g>
-    <rect x="714" y="610" width="186" height="80" rx="10" fill="none" stroke="#898781" stroke-width="1.25"/>
-    <text x="807" y="638" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">Owner's browser</text>
-    <text x="807" y="658" text-anchor="middle" font-size="11" fill="#c3c2b7">"Ask the Agent" /</text>
-    <text x="807" y="673" text-anchor="middle" font-size="11" fill="#c3c2b7">dashboard pages</text>
-  </g>
-
-  <path d="M354 630 H402" stroke="#898781" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
-  <path d="M664 650 H712" stroke="#3987e5" stroke-width="1.5" fill="none" marker-end="url(#arrow-blue)"/>
-  <path d="M712 670 Q 680 745 354 745" stroke="#3987e5" stroke-width="1.5" fill="none" marker-end="url(#arrow-blue)"/>
-  <text x="534" y="765" text-anchor="middle" font-size="10.5" fill="#898781">question in, grounded answer back — one bounded LLM call per question</text>
-
-  <!-- ============ LANE C: LIVE VIDEO ANALYZER ============ -->
-  <rect x="960" y="510" width="510" height="290" rx="14" fill="none" stroke="#2c2c2a" stroke-width="1.5" stroke-dasharray="6 5"/>
-  <text x="984" y="540" font-size="15" font-weight="700" fill="#d95926">LIVE PATH — "Analyze Your Video" (bypasses the batch pipeline entirely)</text>
+  <rect x="140" y="606" width="1220" height="260" rx="14" fill="none" stroke="#2c2c2a" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="164" y="636" font-size="15" font-weight="700" fill="#9085e9">ONLINE SERVING — web/app/ (Next.js on Vercel)</text>
 
   <g>
-    <rect x="984" y="565" width="230" height="92" rx="10" fill="none" stroke="#898781" stroke-width="1.25"/>
-    <text x="1099" y="590" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">Browser: canvas</text>
-    <text x="1099" y="610" text-anchor="middle" font-size="11" fill="#c3c2b7">user uploads video →</text>
-    <text x="1099" y="626" text-anchor="middle" font-size="11" fill="#c3c2b7">frames sampled client-side</text>
-    <text x="1099" y="642" text-anchor="middle" font-size="11" fill="#c3c2b7">(no server video processing)</text>
+    <rect x="164" y="654" width="320" height="150" rx="10" fill="#9085e9" fill-opacity="0.12" stroke="#9085e9" stroke-width="2"/>
+    <text x="324" y="682" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Dashboard (Server Components)</text>
+    <text x="324" y="706" text-anchor="middle" font-size="11.5" fill="#c3c2b7">Overview · Frame Log</text>
+    <text x="324" y="724" text-anchor="middle" font-size="11.5" fill="#c3c2b7">Events · Alerts</text>
+    <text x="324" y="746" text-anchor="middle" font-size="11.5" fill="#c3c2b7">reads bundle.json on the server,</text>
+    <text x="324" y="764" text-anchor="middle" font-size="11.5" fill="#c3c2b7">merges this browser's upload</text>
+    <text x="324" y="782" text-anchor="middle" font-size="11.5" fill="#c3c2b7">(localStorage) on the client</text>
   </g>
 
   <g>
-    <rect x="984" y="687" width="230" height="92" rx="10" fill="#d95926" fill-opacity="0.12" stroke="#d95926" stroke-width="2"/>
-    <text x="1099" y="712" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">/api/analyze-frame</text>
-    <text x="1099" y="732" text-anchor="middle" font-size="11" fill="#c3c2b7">one Gemini vision call</text>
-    <text x="1099" y="748" text-anchor="middle" font-size="11" fill="#c3c2b7">per frame — stays under</text>
-    <text x="1099" y="764" text-anchor="middle" font-size="11" fill="#c3c2b7">serverless time limits</text>
+    <rect x="534" y="654" width="280" height="150" rx="10" fill="#3987e5" fill-opacity="0.12" stroke="#3987e5" stroke-width="2"/>
+    <text x="674" y="682" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">/api/chat (RAG)</text>
+    <text x="674" y="706" text-anchor="middle" font-size="11.5" fill="#c3c2b7">embed question → cosine</text>
+    <text x="674" y="724" text-anchor="middle" font-size="11.5" fill="#c3c2b7">search top-k frames +</text>
+    <text x="674" y="742" text-anchor="middle" font-size="11.5" fill="#c3c2b7">all events/alerts → one</text>
+    <text x="674" y="760" text-anchor="middle" font-size="11.5" fill="#c3c2b7">grounded Gemini answer</text>
   </g>
 
   <g>
-    <rect x="1264" y="626" width="186" height="92" rx="10" fill="none" stroke="#898781" stroke-width="1.25"/>
-    <text x="1357" y="651" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">Client-side</text>
-    <text x="1357" y="671" text-anchor="middle" font-size="11" fill="#c3c2b7">entity grouping +</text>
-    <text x="1357" y="687" text-anchor="middle" font-size="11" fill="#c3c2b7">loitering/recurrence</text>
-    <text x="1357" y="703" text-anchor="middle" font-size="11" fill="#c3c2b7">heuristics, shown live</text>
+    <rect x="854" y="690" width="186" height="80" rx="10" fill="none" stroke="#898781" stroke-width="1.25"/>
+    <text x="947" y="718" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">Owner's browser</text>
+    <text x="947" y="738" text-anchor="middle" font-size="11" fill="#c3c2b7">dashboard pages /</text>
+    <text x="947" y="753" text-anchor="middle" font-size="11" fill="#c3c2b7">Ask the Agent</text>
   </g>
 
-  <path d="M1099 657 V685" stroke="#d95926" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
-  <path d="M1214 733 H1262 V718" stroke="#d95926" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M484 729 H532" stroke="#898781" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M814 710 H852" stroke="#3987e5" stroke-width="1.5" fill="none" marker-end="url(#arrow-blue)"/>
+  <path d="M852 745 Q 820 826 484 826" stroke="#3987e5" stroke-width="1.5" fill="none" marker-end="url(#arrow-blue)"/>
+  <text x="674" y="846" text-anchor="middle" font-size="10.5" fill="#898781">question in, grounded answer back — one bounded LLM call per question</text>
 
-  <!-- ============ FOOTER LEGEND ============ -->
-  <rect x="30" y="835" width="1440" height="90" rx="12" fill="#1a1a19" stroke="#2c2c2a" stroke-width="1"/>
-  <text x="54" y="862" font-size="13" font-weight="700" fill="#ffffff">Why split it this way</text>
-  <text x="54" y="884" font-size="11.5" fill="#c3c2b7">Perception (probabilistic, LLM-based) only ever produces facts; alerting (deterministic, plain Python) is the only place a verdict is made — so "alert raised at</text>
-  <text x="54" y="902" font-size="11.5" fill="#c3c2b7">midnight" is something you can unit-test. The dashboard stays fast because it never waits on an LLM call at read time; only the two live endpoints do, each bounded to one request.</text>
+  <g>
+    <rect x="1094" y="654" width="240" height="150" rx="10" fill="none" stroke="#898781" stroke-width="1.25"/>
+    <text x="1214" y="682" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">What's NOT duplicated</text>
+    <text x="1214" y="706" text-anchor="middle" font-size="11" fill="#c3c2b7">perception prompt, entity</text>
+    <text x="1214" y="724" text-anchor="middle" font-size="11" fill="#c3c2b7">matching, alert thresholds -</text>
+    <text x="1214" y="742" text-anchor="middle" font-size="11" fill="#c3c2b7">one copy, imported by both</text>
+    <text x="1214" y="760" text-anchor="middle" font-size="11" fill="#c3c2b7">entry points above</text>
+    <text x="1214" y="782" text-anchor="middle" font-size="10.5" fill="#898781">(see REPORT.md §2)</text>
+  </g>
 
+  <!-- ============ FOOTER ============ -->
+  <rect x="140" y="896" width="1220" height="130" rx="12" fill="#1a1a19" stroke="#2c2c2a" stroke-width="1"/>
+  <text x="164" y="924" font-size="13" font-weight="700" fill="#ffffff">Why one implementation, not two</text>
+  <text x="164" y="946" font-size="11.5" fill="#c3c2b7">Perception (probabilistic, LLM-based) only ever produces facts; alerting (deterministic, plain code) is the only place a verdict is made - so "alert</text>
+  <text x="164" y="964" font-size="11.5" fill="#c3c2b7">raised at midnight" is something you can unit-test. An earlier version of this ran the offline builder in Python and the live path in TypeScript,</text>
+  <text x="164" y="982" font-size="11.5" fill="#c3c2b7">reimplementing the same prompt/aggregation/alert logic twice - a bug fixed in one language could silently survive in the other. Both entry points</text>
+  <text x="164" y="1000" font-size="11.5" fill="#c3c2b7">now call the exact same web/lib/ modules; only the input source (a pre-recorded scenario vs. an uploaded file) and the cadence (batch vs. per-request) differ.</text>
 </svg>
 </body>
 </html>

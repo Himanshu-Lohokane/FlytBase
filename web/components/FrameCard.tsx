@@ -19,7 +19,10 @@ export default function FrameCard({ frame }: { frame: Frame }) {
   return (
     <div className="flex gap-3 rounded-lg border border-border bg-surface p-3">
       <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-md bg-surface-raised">
-        {frame.image_file ? (
+        {frame.thumbnail_data_url ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={frame.thumbnail_data_url} alt={frame.vlm.caption} className="h-full w-full object-cover" />
+        ) : frame.image_file ? (
           <Image src={`/frames/${frame.image_file}`} alt={frame.vlm.caption} fill className="object-cover" sizes="128px" />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-[10px] text-text-muted">
@@ -37,6 +40,11 @@ export default function FrameCard({ frame }: { frame: Frame }) {
           {frame.source === "real_video" && (
             <span className="rounded bg-series-blue/15 px-1.5 py-0.5 text-[10px] font-medium text-series-blue">
               real video
+            </span>
+          )}
+          {frame.source === "user_upload" && (
+            <span className="rounded bg-series-orange/15 px-1.5 py-0.5 text-[10px] font-medium text-series-orange">
+              your upload
             </span>
           )}
         </div>

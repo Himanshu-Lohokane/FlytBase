@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getBundle, getEmbeddings } from "@/lib/data";
-import { generateText, embedText, cosineSim } from "@/lib/gemini";
+import { generateText, embedText } from "@/lib/gemini";
+import { rankFramesByEmbedding } from "@/lib/indexing";
 
 const SYSTEM_INSTRUCTION = `You are the Drone Security Analyst Agent for a residential property, monitored by a
 docked patrol drone. You answer the property owner's follow-up questions about today's patrol log.
@@ -21,11 +22,7 @@ export async function POST(req: NextRequest) {
     const embeddings = getEmbeddings();
 
     const qVec = await embedText(question);
-    const scored = bundle.frames
-      .map((f) => ({ f, score: embeddings[f.frame_id] ? cosineSim(qVec, embeddings[f.frame_id]) : -1 }))
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 10)
-      .map((x) => x.f);
+    const scored = rankFramesByEmbedding(qVec, bundle.frames, embeddings, 10);
 
     const frameLines = scored
       .map((f) => `- ${f.timestamp} [${f.zone}]: ${f.vlm.caption}`)

@@ -34,40 +34,54 @@ stranger come by the garage last night?") instead of scrubbing through video.
 
 ## 2. Architecture
 
-The system is split into two halves that run on different cadences, which is the single most
-important architectural decision in this prototype:
-
-**Offline/batch half** (Python, `pipeline/`) — runs once per patrol (or once per day in this
-prototype), does all the expensive work, and writes a static data bundle. **Online/serving half**
-(Next.js on Vercel, `web/`) — a read-mostly dashboard over that bundle, plus two live endpoints: the
-Q&A agent (retrieval + one bounded LLM call per question) and a separate live video-upload analyzer.
+**One TypeScript implementation, two entry points - not two pipelines.** The single most important
+architectural decision here isn't the offline/online split below; it's that both halves of it call the
+*same* code. An earlier version of this project ran the offline dataset build in Python
+(`pipeline/src/*.py`) and the live upload path in TypeScript (`web/lib/*.ts`), which meant the
+perception prompt, the entity-aggregation algorithm, and the alert rules were each written twice, once
+per language. A reviewer pointed out - correctly - that this is a real correctness risk, not just a
+style complaint: a bug fixed in one language can silently keep existing in the other, and I'd already
+hit exactly that shape of bug once (see §6). I consolidated everything into `web/lib/` (TypeScript) and
+deleted the Python implementation; the offline builder and the live analyzer now both import
+`perception.ts`, `aggregate.ts`, and `alertRules.ts` directly.
 
 ![Architecture and data flow diagram](./docs/architecture.png)
 
-**Why split it this way.** Alerting on live video is latency-sensitive but the *judgment* behind an
-alert shouldn't be. By doing perception once (batch) and keeping the rule engine deterministic, I get:
-(1) alerts that are reproducible and unit-testable without hitting an LLM, (2) a dashboard that stays
-fast and cheap to serve (Vercel, static-ish reads) regardless of how expensive the VLM call was
-upstream, and (3) a clean seam for scaling the ingestion side independently of the serving side (§7).
+**Entry point 1 (offline, batch):** `scripts/build-dataset.ts` runs once over the authored demo day -
+all the expensive Gemini calls happen here - and writes a static data bundle (`web/data/bundle.json` +
+`embeddings.json`). **Entry point 2 (live):** uploading a video on `/analyze` samples frames in the
+browser and sends each through `/api/analyze-frame`, which calls the exact same perception step.
+**Online serving** (Next.js on Vercel): a read-mostly dashboard over the offline bundle, merged on the
+client with whatever the live path has saved to this browser's `localStorage`, plus `/api/chat`
+(retrieval + one bounded LLM call per question).
 
-**Data pipeline.** `pipeline/src/scenario.py` defines one authored day of patrols (times, zones, what
-the camera saw) → `real_frames.py` / `perceive.py` turn each frame (real JPEG or text seed) into
-structured JSON via Gemini → `telemetry.py` simulates GPS/altitude/battery aligned to the same
-timestamps → `events.py` aggregates frame-level sightings into entities with enter/exit occurrences →
-`alert_rules.py` evaluates deterministic rules over those structured facts → `indexing.py` builds the
-semantic index → `build_dataset.py` orchestrates all of it into `bundle.json` + `embeddings.json`,
-published into `web/data/` and `web/public/frames/`.
+**Why split it this way (the part that's still true).** Alerting on live video is latency-sensitive but
+the *judgment* behind an alert shouldn't be. By doing the bulk of perception once (batch) and keeping
+the rule engine deterministic, I get: (1) alerts that are reproducible and unit-testable without hitting
+an LLM, (2) a dashboard that stays fast and cheap to serve regardless of how expensive the VLM call was
+upstream, and (3) a clean seam for scaling ingestion independently of serving (§7).
+
+**Data flow.** `lib/scenario.ts` defines one authored day of patrols (times, zones, what the camera
+saw) → `lib/perception.ts` turns each frame (real JPEG or text seed, offline; an uploaded frame, live)
+into structured JSON via Gemini → `lib/telemetry.ts` simulates GPS/altitude/battery for the offline day
+→ `lib/aggregate.ts` aggregates frame-level sightings into entities with enter/exit occurrences →
+`lib/alertRules.ts` evaluates deterministic rules over those structured facts → `lib/indexing.ts`
+builds the semantic index. `scripts/build-dataset.ts` orchestrates all of it for the offline day;
+`components/VideoAnalyzer.tsx` orchestrates the same steps for an uploaded clip.
 
 **Storage.** For this prototype's scale (32 frames/day, one property), a JSON bundle *is* the database
-— no infrastructure to stand up, trivially inspectable, and fast enough that the dashboard needs zero
-client-side loading states. §7 covers exactly where this breaks and what replaces it.
+for the offline day, and `localStorage` is the store for a live upload — no infrastructure to stand up,
+trivially inspectable. §7 covers exactly where this breaks and what replaces it; §9 covers the
+multi-user version of the same gap.
 
-**Alerting.** Four rule families, all operating on structured facts, none of them calling an LLM:
-`rule_loitering` (person occurrence ≥ threshold minutes, stricter at night), `rule_suspicious_vehicle`
-(unrecognized vehicle + perimeter zone + after hours), `rule_perimeter_night_activity` (clusters of
-person-sightings in perimeter zones at night, catching groups even when no single entity's occurrence
-alone crosses the loitering threshold), and `rule_telemetry_safety` (drone returns with low battery —
-a *safety* alert, not a security one, per the brief).
+**Alerting.** Rule families, all operating on structured facts, none of them calling an LLM:
+`ruleLoitering` (person occurrence ≥ threshold minutes, stricter when the frame's own lighting reads
+"night" - not a wall-clock hour, so this works identically for the authored day and an arbitrary
+upload), `ruleSuspiciousVehicle` (unrecognized vehicle + perimeter zone + after hours - offline-only,
+needs a zone concept), `rulePerimeterNightActivity` (clusters of person-sightings in perimeter zones at
+night, catching groups even when no single entity's occurrence alone crosses the loitering threshold -
+offline-only), `ruleTelemetrySafety` (drone returns with low battery - offline-only, needs telemetry),
+and `ruleRecurrence` (an entity seen more than once - applies to both entry points).
 
 ---
 
@@ -114,15 +128,22 @@ on the free tier during testing — a concrete example of designing for the fail
 observed, not a hypothetical one.
 
 **REST, not an SDK.** I called the Gemini REST endpoints directly (`generateContent`, `embedContent`)
-from both Python and TypeScript rather than pulling in `google-generativeai` or similar. The REST
-contract is the stable surface; a Node *and* a Python SDK would mean two dependencies to keep in sync
-for one API.
+rather than pulling in a client library. The REST contract is the stable surface, and it meant the
+offline builder and the live analyzer could share one HTTP client module instead of each needing its
+own SDK dependency.
+
+**One shared TypeScript implementation, not Python-for-batch plus TypeScript-for-live.** This wasn't
+the original design - see §8 for how it changed. The first version split cleanly along the offline/live
+line, which seemed reasonable (Python for the OpenCV-based batch job, TypeScript for the browser-facing
+live path) until it meant maintaining two copies of the perception prompt, the entity-aggregation
+algorithm, and the alert rules. Consolidating into `web/lib/` removed that risk entirely: there is now
+exactly one place each of those lives, imported by both entry points.
 
 **Deterministic rules, not an LLM, for alerting.** I could have asked Gemini "is this suspicious?"
 directly. I didn't, on purpose: an LLM's judgment call isn't reproducible, isn't unit-testable in the
 way the assignment asks for ("alert raised at midnight"), and burying the actual decision logic inside
-a prompt makes it un-auditable. Perception (Gemini) reports facts; `alert_rules.py` is the only place
-that turns facts into a verdict, and it's plain Python I can write a test against.
+a prompt makes it un-auditable. Perception (Gemini) reports facts; `alertRules.ts` is the only place
+that turns facts into a verdict, and it's plain, synchronous code I can write a test against.
 
 **Next.js (App Router) + Vercel over Streamlit.** Streamlit would have been faster to stand up, but the
 brief explicitly rewards a "good-looking, presentable dashboard," and I wanted a Vercel deployment
@@ -148,33 +169,38 @@ rather than one long server-side job.
 **Entity log (the exact example the brief asks for):**
 
 > **blue Ford F150** — vehicle — seen 2× today
-> 09:15–09:20, Driveway (4.8 min) · 16:40–16:50, Driveway→Main Gate (10.5 min)
+> 09:15–09:17, Driveway (1.5 min) · 16:40–16:50, Main Gate (10.5 min)
 
 **Alert log (also matching the brief's own example almost verbatim):**
 
 | Severity | Type | Time | Message |
 |---|---|---|---|
+| Info | recurrence | 09:15 | "blue Ford F150" (vehicle) recorded 2 separate times |
 | Critical | suspicious_vehicle | 22:35 | Unrecognized vehicle (dark sedan) near perimeter west after hours, 22:35–22:47 |
-| Critical | loitering | 22:38 | Person loitering near perimeter west, 22:38–22:47 (9 min) |
+| Critical | loitering | 22:38 | Person loitering near perimeter west, 22:38–22:44 (6 min) |
 | Critical | perimeter_night_activity | 22:38 | 2 unidentified person(s) near perimeter west at night |
-| Critical | loitering | 00:10 | **Person loitering near main gate, first seen 00:10, still present at 00:29 (20 min)** |
+| Critical | loitering | 00:10 | **Person loitering near main gate, first seen 00:10, still present at 00:22 (12 min)** |
 | Warning | telemetry_safety | 03:00 | Drone returned from patrol P9 with low battery (18%) |
 
-**Frame description, real video (patrol P4, garage zone):** *"Low-angle view of an underground parking
-garage with an overhead gate on the left and illuminated concrete ceiling structures in the
-background."* — genuinely produced by the vision model from the actual extracted JPEG, not scripted.
+**Frame description, real video (patrol P4, garage zone):** *"Low-angle view of an empty underground
+parking garage with overhead lighting."* — genuinely produced by the vision model from the actual
+extracted JPEG, not scripted. (Exact wording varies run to run, same as any VLM - see §6 for how that
+variability itself surfaced two real bugs.)
 
-**One-sentence video summary (brownie point):** *"The video shows a static, low-angle view of an empty
-underground parking garage illuminated by overhead lights throughout the duration of the clip."*
+**One-sentence video summary (brownie point):** *"The video shows a steady, low-angle pan across an
+empty underground concrete parking garage illuminated by overhead lights, featuring security gates
+visible on the side."*
 
-**Daily narrative, generated from the full day's structured log** (not hand-written): *"Good day. Your
-property experienced a mix of routine daytime activities and notable nighttime security events.
-Daytime hours proceeded normally with standard deliveries arriving at 09:15 and 12:00, lawn maintenance
-occurring in the backyard at 12:03, and authorized work being completed via a blue Ford F150 truck
-departing at 16:50. ... However, late-night hours required critical security intervention starting at
-22:35 when a dark sedan parked outside the perimeter west zone ... Please review the perimeter west
-and main gate camera footage regarding these late-night visitors, and note that drone patrol P9
-returned with a low battery of 18 percent requiring dock maintenance."*
+**Daily narrative, generated from the full day's structured log** (not hand-written): *"Property
+security remained mostly routine yesterday, with standard daytime visits including a mail carrier at
+the front porch at 12:00 and a landscaper maintaining the backyard lawn at 12:03. The resident blue
+Ford F150 pickup truck was also logged arriving at 9:15 and departing through the main gate at 16:50.
+However, the overnight hours brought concerning activity that requires your attention. At 22:35, an
+unrecognized dark sedan parked outside the perimeter west fence, and two unidentified individuals
+exited the vehicle and loitered near the fence line until 22:47. Additionally, a suspicious person in a
+dark hoodie spent twelve minutes pacing near the main gate between 00:10 and 00:22. Finally, please
+note that patrol drone P9 returned with a low battery of 18 percent, so its power systems should be
+checked."*
 
 **Follow-up Q&A (brownie point), asked live against the deployed dashboard:**
 > **Q: Show all truck events**
@@ -190,39 +216,50 @@ That answer is reconstructed live from the indexed frames + event log via retrie
 
 ## 6. Testing
 
-15 automated tests (`pytest`, all passing), deliberately written **without any network call** — they
+16 automated tests (`vitest`, all passing), deliberately written **without any network call** — they
 test the deterministic logic (aggregation, alert rules, index filters) against hand-built fixtures,
 which is exactly the kind of test the assignment's own examples point at:
 
-- `test_truck_logged_correctly_and_entered_twice` — the brief's own example, asserted directly: one
-  vehicle entity, 2 occurrences, correct enter times.
-- `test_occurrence_spans_zone_change_within_same_visit` — a truck moving from the driveway to the main
-  gate mid-visit must stay *one* occurrence, not fragment into two.
-- `test_distinct_simultaneous_people_are_not_merged` — a mail carrier and a landscaper, minutes apart in
-  different zones, must **not** collapse into one entity (this is the regression test for the bug
-  described below).
-- `test_alert_raised_at_midnight_for_loitering` — the brief's other named example, asserted directly,
-  including that it comes back `critical` (not `warning`) because it's night.
-- `test_no_loitering_alert_for_brief_daytime_visitors` — the inverse: routine, brief visits must raise
-  **zero** alerts (a system that cries wolf on a mail carrier is worse than one that misses things).
-- `test_suspicious_vehicle_alert_for_unknown_vehicle_at_perimeter_at_night` /
-  `test_known_vehicle_is_never_flagged_suspicious` — the resident's own truck must never trigger the
-  "unrecognized vehicle" rule, even if it were hypothetically near a perimeter zone at night.
-- `test_low_battery_raises_safety_alert` / `test_healthy_battery_raises_no_alert` — the safety (not
-  security) alert path, and its negative case.
+- *logs the truck correctly and merges the two visits into one entity, entered twice* — the brief's own
+  example, asserted directly: one vehicle entity, 2 occurrences, correct enter times.
+- *keeps one occurrence across a zone change within the same visit* — a truck moving from the driveway
+  to the main gate mid-visit must stay *one* occurrence, not fragment into two.
+- *does not merge two different people who are simultaneous in different zones* — a mail carrier and a
+  landscaper, minutes apart in different zones, must **not** collapse into one entity (the regression
+  test for the first bug described below).
+- *raises a critical loitering alert at midnight* — the brief's other named example, asserted directly,
+  including that it comes back `critical` (not `warning`) because the frame's own lighting reads night.
+- *raises no alert for routine, brief daytime visitors* — a system that cries wolf on a mail carrier is
+  worse than one that misses things.
+- *raises suspicious_vehicle and perimeter_night_activity* for an unknown vehicle + people at night, and
+  *never flags the resident's own known vehicle as suspicious* — the positive and negative case for the
+  same rule.
+- *raises a warning safety alert on low battery* / *raises no alert when battery is healthy* — the
+  safety (not security) alert path, and its negative case.
+- *flags a recurring entity as informational, not as a security alert*.
 - Four index-query tests (by zone, by time range, by object keyword, by semantic similarity — the last
   with the embedding call mocked out, so the test is deterministic and free).
 
-**An example of actually testing dynamic/emergency behavior, not just unit tests:** after the first
-full pipeline run, I manually inspected the generated events and found the "suspicious sedan at the
-fence" had fragmented into **two separate entities** ("sedan" and "dark sedan") purely because Gemini
-mentioned the vehicle's color in one frame and dropped it in the next. I diagnosed it, rewrote the
-entity-matching algorithm to use zone-continuity *or* description-similarity for merging nearby
-sightings, re-ran it, and in doing so **caused a second bug**: an unrelated car just passing by on the
-street at 20:03 got merged into the same entity as the fence incident two hours later, because both
-were generically "sedan." I fixed that by switching the similarity measure from `overlap/min(len)` to a
-proper Jaccard index (`intersection/union`), which stops a bare, generic description from trivially
-matching everything. All of this is captured as regression tests so it can't silently regress.
+**Two examples of actually testing dynamic/emergency behavior, not just unit tests, found by running the
+pipeline and reading its real output rather than trusting it:**
+
+1. After the first full run, I inspected the generated events and found the "suspicious sedan at the
+   fence" had fragmented into **two separate entities** ("sedan" and "dark sedan") purely because Gemini
+   mentioned the vehicle's color in one frame and dropped it in the next. I rewrote the entity-matching
+   algorithm to use zone-continuity *or* description-similarity for merging nearby sightings, re-ran it,
+   and in doing so **caused a second bug**: an unrelated car just passing by on the street got merged
+   into the fence incident two hours later, because both were generically "sedan." Fixed by switching
+   the similarity measure from `overlap/min(len)` to a proper Jaccard index (`intersection/union`),
+   which stops a bare, generic description from trivially matching everything.
+2. After consolidating to TypeScript and re-running the offline build (§8), the same vehicle showed up
+   as two entities again - "blue Ford F150" and "blue Ford F-150" - because Gemini used a hyphen in two
+   of the frames' captions this time and my tokenizer split on whitespace only, so "F-150" and "F150"
+   never matched. Separately, every alert's displayed timestamp was shifted by several hours (22:35
+   showed as 17:05): `new Date("2026-12-09T22:35:00").toISOString()` silently reinterprets a
+   timezone-less string as local time, then re-emits it as UTC - a real round-trip bug, not a display
+   quirk, since it also corrupted gap/duration math downstream. Fixed by normalizing punctuation before
+   tokenizing, and by forcing UTC interpretation on every parse of these wall-clock strings (`lib/
+   dateUtil.ts`) instead of letting `Date` guess the timezone. Both are now regression-tested.
 
 ---
 
@@ -240,8 +277,8 @@ changes at real scale, and why the current shape survives the jump:
   a 30-frame demo and wrong for a 24/7 feed; the fix is a pre-filter stage ahead of the perception step
   shown in the diagram, not a redesign of it.
 - **The perception → facts → rules separation is what makes this scale safely.** Because alerting is
-  deterministic Python over structured JSON, it doesn't get slower or less predictable as volume grows
-  — it's the perception step (already isolated, already retried/fallback-chained) that scales
+  deterministic TypeScript over structured JSON, it doesn't get slower or less predictable as volume
+  grows — it's the perception step (already isolated, already retried/fallback-chained) that scales
   horizontally behind a queue.
 - **Storage** moves from a JSON file to Postgres (structured facts, partitioned by property/date) +
   object storage/CDN for frames + a real vector index (pgvector or a managed vector store) once frame
@@ -258,28 +295,40 @@ changes at real scale, and why the current shape survives the jump:
 ## 8. AI tool usage
 
 This was built end-to-end in a single Claude Code session, working from a conversational brief rather
-than a spec I wrote first. Specifics:
+than a spec I wrote first, and it went through a real revision cycle driven by my feedback, not just a
+single pass. Specifics:
 
 - Before any code, I was asked (and answered) four direct decisions that shaped everything downstream:
   hosted VLM vs. local models (chose hosted, to avoid shipping local model weights to a deployed Vercel
   app), which provider (Gemini, for the genuinely-free tier), deployment target (Vercel, via a GitHub
   repo I pushed to), and video sourcing (a real stock clip, found and vetted live rather than assumed).
-- Claude Code wrote effectively all of the implementation — the Gemini REST clients (Python +
-  TypeScript), the perception prompts and JSON schema, the entity-aggregation algorithm, all four alert
-  rules, the semantic index, the Next.js dashboard, the RAG chat endpoint, and all 15 tests.
-- It also did its own verification rather than assuming the first version worked: it ran the pipeline,
-  read the actual output, caught the sedan entity-fragmentation bug by inspecting results (not by being
-  told about it), diagnosed the root cause, fixed it, and in fixing it found and fixed a second
-  regression it had introduced — all documented above in §6 as the actual debugging trail, not a
-  cleaned-up version of it.
-- It also drove a headless browser (Playwright) against the running dev server to screenshot every page
-  and confirm the UI actually rendered and the chat feature actually worked end-to-end, rather than
-  asserting it would.
-- After the first deployed pass, real feedback changed the scope: the dashboard's demo data was
-  mistaken for the only thing the system could do, and there was no way to actually run it against an
-  outside video. That led directly to building the separate "Analyze Your Video" live-upload path (a
-  real second code path, not a relabeling of the demo) and to writing this report and `README.md` as
-  files in the repo instead of only as a Claude-hosted doc link.
+- Claude Code wrote effectively all of the implementation, and did its own verification rather than
+  assuming the first version worked: it ran the pipeline, read the actual output, caught bugs by
+  inspecting results (not by being told about them), and drove a headless browser (Playwright) against
+  the running dev server to screenshot every page and confirm the UI actually rendered end-to-end,
+  rather than asserting it would.
+- **The first full version split the implementation along the offline/live line: Python for the batch
+  dataset builder, TypeScript for the live upload path.** It worked, but I pushed back hard on it once I
+  saw it described that way in the README - "two different pipelines" was, in my words, something I
+  hated about the design, because it meant the perception prompt, the entity-matching algorithm, and the
+  alert rules each existed twice. That's not a style nitpick: it's exactly the kind of thing that lets a
+  bug get fixed in one place and silently persist in the other.
+- Claude Code's response was to actually consolidate, not to argue for keeping the split: it ported the
+  scenario data, telemetry simulation, and all alert rules to TypeScript, rewrote the offline builder as
+  a Node script importing the same `web/lib/` modules the live path uses, deleted the Python
+  implementation, and ported the test suite from pytest to vitest against the unified code - then
+  re-ran everything and caught two more real bugs in the process (a tokenization mismatch and a
+  timezone bug, both in §6) that only surfaced because the consolidation forced a full re-run.
+- In the same feedback round, I also asked for the "Analyze Your Video" feature to not be a dead-end
+  side demo: a hardcoded frame count that didn't scale with clip length, and results that disappeared
+  instead of showing up anywhere else. Claude Code made the sampling scale with clip duration, added a
+  `localStorage`-backed merge so an uploaded video's frames/events/alerts actually appear across
+  Overview/Frame Log/Events/Alerts, and was explicit about the real constraint behind why that's
+  per-browser rather than shared: the deployed app has no database, by design, for a dataset this small
+  (§2, §9).
+- I also asked for a real rendered architecture diagram, not ASCII art; it was built as hand-written SVG
+  rendered through a headless browser to a PNG, checked visually, and re-rendered a second time after
+  the consolidation above to reflect the new one-implementation shape rather than the old split.
 - **New to me:** embeddings-based semantic search and the RAG pattern (retrieve-then-generate) were
   new; I had Claude Code explain the approach (brute-force cosine over Gemini embeddings) before it
   implemented it, specifically so I could explain it myself in the walkthrough rather than just ship
@@ -293,8 +342,11 @@ than a spec I wrote first. Specifics:
   the detected object, embed it, compare across frames) — the honest limitation called out in §3/§6.
 - **Edge pre-filtering** before the VLM call, to make the perception stage affordable at
   continuous-feed scale (§7).
-- **Persist "Analyze Your Video" sessions** (currently a one-off, in-memory result per upload) into the
-  same indexed/queryable store the demo dashboard uses, instead of a separate ephemeral view.
+- **A real shared database for "Analyze Your Video" results.** Right now a merged upload lives in the
+  uploader's own browser (`localStorage`) - the honest, no-new-infrastructure choice for a stateless
+  Vercel deployment with no database, but it means two different visitors don't see each other's
+  uploads. The natural next step is a managed store (Postgres, or Vercel KV/Blob) written to from
+  `/api/analyze-frame` so an uploaded video's results become genuinely shared, not just locally merged.
 - **Push notifications** for critical alerts instead of dashboard-only.
 - **Human-in-the-loop confirmation** on critical alerts (a one-tap "false alarm" that feeds back into
   rule thresholds over time).

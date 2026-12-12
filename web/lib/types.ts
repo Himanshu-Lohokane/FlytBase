@@ -21,8 +21,12 @@ export interface Frame {
   patrol_id: string;
   timestamp: string; // ISO, e.g. 2026-12-09T09:15:30
   zone: string;
-  source: "real_video" | "synthetic";
+  source: "real_video" | "synthetic" | "user_upload";
   image_file: string | null;
+  // user_upload frames carry their thumbnail inline (a canvas-exported data
+  // URL) instead of a file under public/frames - there's no server file to
+  // point at for something analyzed live in the browser.
+  thumbnail_data_url?: string;
   vlm: VlmOutput;
 }
 
@@ -61,7 +65,8 @@ export type AlertType =
   | "loitering"
   | "suspicious_vehicle"
   | "perimeter_night_activity"
-  | "telemetry_safety";
+  | "telemetry_safety"
+  | "recurrence";
 
 export interface Alert {
   alert_id: string;

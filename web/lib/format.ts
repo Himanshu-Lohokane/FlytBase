@@ -4,7 +4,6 @@ export function formatTime(iso: string): string {
 }
 
 export function formatDateTime(iso: string): string {
-  const d = new Date(iso + (iso.endsWith("Z") ? "" : ""));
   return iso.replace("T", " ").slice(0, 16);
 }
 
