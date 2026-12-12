@@ -256,7 +256,6 @@ Built with Claude Code.
 
 - Real entity re-identification via appearance embeddings instead of text-signature matching
 - Edge pre-filtering before the VLM call for continuous-feed scale
-- Shared database (Postgres / Vercel KV) for uploaded-video results instead of per-browser `localStorage`
 - Push notifications for critical alerts
 - Human-in-the-loop false-alarm feedback on critical alerts
 - Multi-property / multi-drone dashboard view
