@@ -30,6 +30,7 @@ const html = `<!DOCTYPE html>
 <style>
   @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
   * { box-sizing: border-box; }
+  .page-break { page-break-before: always; break-before: page; height: 0; }
   html, body {
     margin: 0; padding: 0;
     color: #16161a;
@@ -48,7 +49,6 @@ const html = `<!DOCTYPE html>
     font-size: 13.5pt; font-weight: 700; color: #16161a;
     margin: 22pt 0 8pt 0; padding-bottom: 4pt;
     border-bottom: 1.5pt solid #2a78d6;
-    page-break-after: avoid;
   }
   p { margin: 7pt 0; text-align: left; }
   strong { font-weight: 700; }
@@ -79,7 +79,7 @@ const html = `<!DOCTYPE html>
   img { max-width: 100%; height: auto; margin: 6pt 0; border: 0.75pt solid #e1e0d9; border-radius: 4pt; }
   .meta { font-family: system-ui, -apple-system, sans-serif; font-size: 9.5pt; color: #52514e; margin: 10pt 0 14pt 0; }
   .meta strong { color: #16161a; }
-  h2:first-of-type, h2 { break-inside: avoid; }
+  h2 { break-inside: avoid; }
 </style>
 </head>
 <body>

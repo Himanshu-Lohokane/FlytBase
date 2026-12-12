@@ -25,7 +25,7 @@ through clips.
 3. **The record is queryable after the fact** - by time, by zone, by object, or in natural language -
    because the question an owner actually has is rarely the one the system anticipated.
 
----
+<div class="page-break"></div>
 
 ## 2. Architecture
 
