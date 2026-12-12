@@ -261,6 +261,19 @@ pipeline and reading its real output rather than trusting it:**
    tokenizing, and by forcing UTC interpretation on every parse of these wall-clock strings (`lib/
    dateUtil.ts`) instead of letting `Date` guess the timezone. Both are now regression-tested.
 
+**Testing against a real, unrelated video I didn't author.** After the live upload feature shipped, I
+downloaded an actual stock clip (a person in a balaclava creeping through a dark house) to test it as an
+outside user would - not one of the clips used to build the demo day. The full pipeline (frame
+extraction → Gemini vision → entity aggregation → alert rules → merge into the dashboard) ran correctly
+end to end: one continuous "person in black balaclava" entity across 6 frames, correctly *zero* alerts
+(a 16-second clip never crosses even the 5-minute night-loitering threshold - that's the rule working as
+designed, not a miss). What this test surfaced instead was an architectural gap, not a logic bug: the
+"Ask the Agent" chat runs as a server route and has no access to the browser's `localStorage`, so it
+could answer questions about the demo day but had no way to know an uploaded video existed at all. Fixed
+by having the client send the local upload's frames/events/alerts along with each question; the agent
+now correctly answers "what did you find in the video I uploaded?" by name, distinct from the demo day's
+data (verified live, with a headless browser, against that same downloaded clip).
+
 ---
 
 ## 7. Reasoning about scale
@@ -329,6 +342,16 @@ single pass. Specifics:
 - I also asked for a real rendered architecture diagram, not ASCII art; it was built as hand-written SVG
   rendered through a headless browser to a PNG, checked visually, and re-rendered a second time after
   the consolidation above to reflect the new one-implementation shape rather than the old split.
+- A third feedback round: I uploaded a real stock video (unrelated to anything used in building the
+  demo) and reported that it showed up in the Frame Log but not in Events, Alerts, or Ask the Agent.
+  Claude Code didn't take that at face value - it found and downloaded the exact clip I'd named (via a
+  headless browser intercepting the real network request, since the file wasn't directly linked on the
+  page), ran it through the actual live pipeline, and reported back precisely: Events/Alerts were
+  already correct (zero alerts on a 16-second clip is the loitering rule working, not a bug), but "Ask
+  the Agent" was a genuine, 100%-reproducible gap - a server route with no access to browser
+  `localStorage`. It fixed that specific thing rather than over-correcting everything, and verified the
+  fix the same way (headless browser, asking the agent about that exact clip, reading the actual answer
+  back) rather than assuming the code change worked.
 - **New to me:** embeddings-based semantic search and the RAG pattern (retrieve-then-generate) were
   new; I had Claude Code explain the approach (brute-force cosine over Gemini embeddings) before it
   implemented it, specifically so I could explain it myself in the walkthrough rather than just ship

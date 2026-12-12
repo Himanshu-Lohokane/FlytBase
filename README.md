@@ -84,7 +84,9 @@ web/                          Next.js 16 app - the whole project (deployed on Ve
     analyze/page.tsx                  Entry point 2 (live): upload any video, see it analyzed and merged in
     api/chat/route.ts                  Embeds the question, retrieves relevant frames, asks Gemini
     api/analyze-frame/route.ts          Analyzes ONE uploaded frame via Gemini vision (called per frame)
-  components/                   Nav, FrameCard, SeverityBadge, StatTile, FrameLogClient, ChatClient, VideoAnalyzer
+  components/                   Nav, FrameCard, SeverityBadge, StatTile, ChatClient, VideoAnalyzer, and
+                                  FrameLogClient/EventsClient/AlertsClient/OverviewClient (each merges the
+                                  local upload into its page's server-fetched data)
   data/                          bundle.json + embeddings.json (the published demo-day data, read server-side)
   public/frames/                  The real video's extracted JPEG thumbnails (served to the client)
   tests/                         16 vitest tests against hand-built fixtures (no network calls)
