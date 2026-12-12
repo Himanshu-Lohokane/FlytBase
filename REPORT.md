@@ -25,11 +25,9 @@ through clips.
 3. **The record is queryable after the fact** - by time, by zone, by object, or in natural language -
    because the question an owner actually has is rarely the one the system anticipated.
 
-<div class="page-break"></div>
+---
 
 ## 2. Architecture
-
-![Architecture and data flow diagram](./docs/architecture.png)
 
 One TypeScript implementation, two entry points. All perception, entity-aggregation, and alerting logic
 lives in `web/lib/` (`perception.ts`, `aggregate.ts`, `alertRules.ts`) and is imported directly by both:
@@ -38,6 +36,8 @@ lives in `web/lib/` (`perception.ts`, `aggregate.ts`, `alertRules.ts`) and is im
   every expensive Gemini call, and writes a static bundle (`bundle.json` + `embeddings.json`).
 - **Live analyzer** (`/analyze` → `/api/analyze-frame`) - samples an uploaded video in the browser and
   runs each frame through the same perception step, one Gemini call per frame.
+
+![Architecture and data flow diagram](./docs/architecture.png)
 
 **Serving layer** (Next.js on Vercel): a read-mostly dashboard over the offline bundle, merged on the
 client with whatever the live path has saved to `localStorage`, plus `/api/chat` for retrieval-augmented

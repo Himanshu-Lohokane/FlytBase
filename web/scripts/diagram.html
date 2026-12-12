@@ -8,7 +8,7 @@
 </style>
 </head>
 <body>
-<svg id="dia" width="1500" height="1060" viewBox="0 0 1500 1060" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<svg id="dia" width="1500" height="880" viewBox="0 0 1500 880" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0L10 5L0 10z" fill="#898781"/>
@@ -24,7 +24,7 @@
     </marker>
   </defs>
 
-  <rect x="0" y="0" width="1500" height="1060" fill="#0d0d0d"/>
+  <rect x="0" y="0" width="1500" height="880" fill="#0d0d0d"/>
 
   <!-- Title -->
   <text x="40" y="46" font-size="26" font-weight="700" fill="#ffffff">Drone Security Analyst Agent — Architecture &amp; Data Flow</text>
@@ -157,13 +157,6 @@
     <text x="1214" y="782" text-anchor="middle" font-size="10.5" fill="#898781">(see REPORT.md §2)</text>
   </g>
 
-  <!-- ============ FOOTER ============ -->
-  <rect x="140" y="896" width="1220" height="130" rx="12" fill="#1a1a19" stroke="#2c2c2a" stroke-width="1"/>
-  <text x="164" y="924" font-size="13" font-weight="700" fill="#ffffff">Why one implementation, not two</text>
-  <text x="164" y="946" font-size="11.5" fill="#c3c2b7">Perception (probabilistic, LLM-based) only ever produces facts; alerting (deterministic, plain code) is the only place a verdict is made - so "alert</text>
-  <text x="164" y="964" font-size="11.5" fill="#c3c2b7">raised at midnight" is something you can unit-test. Both entry points call the exact same web/lib/ modules - one perception prompt, one</text>
-  <text x="164" y="982" font-size="11.5" fill="#c3c2b7">entity-aggregation algorithm, one set of alert rules - so a fix applies everywhere at once. Only the input source (a pre-recorded scenario vs.</text>
-  <text x="164" y="1000" font-size="11.5" fill="#c3c2b7">an uploaded file) and the cadence (batch vs. per-request) differ.</text>
 </svg>
 </body>
 </html>
