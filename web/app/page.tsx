@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { getBundle } from "@/lib/data";
 import OverviewClient from "@/components/OverviewClient";
 
@@ -13,19 +12,6 @@ export default function OverviewPage() {
         <p className="mt-1 text-sm text-text-muted">
           Docked-drone patrol log &middot; {property.date} (incl. overnight patrols into the next morning)
         </p>
-      </div>
-
-      <div className="rounded-lg border border-series-blue/30 bg-series-blue/10 p-4 text-sm text-text-secondary">
-        <strong className="text-text-primary">About this demo day:</strong> 9 of the 32 frames below (zone =
-        Garage) are extracted from a real video clip and genuinely analyzed by Gemini vision &mdash; look for the
-        &ldquo;real video&rdquo; tag on the Frame Log. The rest are authored scenarios (a text description standing
-        in for a camera frame, per the assignment brief) built to exercise the alert rules realistically &mdash;
-        there&rsquo;s no licensed footage of an actual nighttime intruder to test against. Both kinds flow through
-        the identical perception &rarr; aggregation &rarr; alerting pipeline. Want to see it run on a video that
-        isn&rsquo;t pre-baked?{" "}
-        <Link href="/analyze" className="text-series-blue hover:underline">
-          Try Analyze Your Video &rarr;
-        </Link>
       </div>
 
       <OverviewClient frames={frames} events={events} alerts={alerts} />
