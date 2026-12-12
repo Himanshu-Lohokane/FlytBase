@@ -42,40 +42,7 @@ prototype), does all the expensive work, and writes a static data bundle. **Onli
 (Next.js on Vercel, `web/`) — a read-mostly dashboard over that bundle, plus two live endpoints: the
 Q&A agent (retrieval + one bounded LLM call per question) and a separate live video-upload analyzer.
 
-```
-Telemetry (simulated)        Video frames (real clip + authored text seeds)
-        │                                   │
-        └─────────────┬─────────────────────┘
-                       ▼
-          PERCEPTION (Gemini 2.5 Flash)
-   one call per frame → structured JSON:
-   { caption, objects[], people_count,
-     vehicle_count, behavior, lighting }
-   (perception reports facts only — never "suspicious")
-                       ▼
-          ENTITY AGGREGATION (deterministic Python)
-   frame sightings → occurrences → events
-   "blue Ford F150 — seen 2× today"
-                       ▼
-          ALERT RULES (deterministic Python)
-   loitering · suspicious vehicle · perimeter
-   night-activity · telemetry/battery safety
-                       ▼
-          INDEX  (bundle.json + embeddings.json)
-   queryable by time / zone / object keyword /
-   semantic similarity (brute-force cosine)
-                       ▼
-   ──────────────── hand-off: static JSON + JPEGs ────────────────
-                       ▼
-          NEXT.JS DASHBOARD (Vercel)
-   Overview · Frame Log · Events · Alerts
-   + /api/chat → embed question → retrieve
-     top-k frames + all events/alerts → one
-     Gemini call → cited, grounded answer
-   + /analyze → separate live path: upload a
-     video, extract frames client-side, same
-     perception step runs fresh, no batch step
-```
+![Architecture and data flow diagram](./docs/architecture.png)
 
 **Why split it this way.** Alerting on live video is latency-sensitive but the *judgment* behind an
 alert shouldn't be. By doing perception once (batch) and keeping the rule engine deterministic, I get:

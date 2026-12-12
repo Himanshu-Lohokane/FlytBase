@@ -40,36 +40,7 @@ process uploads; "Analyze Your Video" is the actual live pipeline.
 
 ## Architecture
 
-```
-Telemetry (simulated)        Video frames (real clip + authored text seeds)
-        │                                   │
-        └─────────────┬─────────────────────┘
-                       ▼
-          PERCEPTION (Gemini 2.5 Flash, + fallback models)
-   one call per frame → structured JSON:
-   { caption, objects[], people_count,
-     vehicle_count, behavior, lighting }
-   (perception reports facts only — never "suspicious")
-                       ▼
-          ENTITY AGGREGATION (deterministic Python)
-   frame sightings → occurrences → events
-   "blue Ford F150 — seen 2× today"
-                       ▼
-          ALERT RULES (deterministic Python)
-   loitering · suspicious vehicle · perimeter
-   night-activity · telemetry/battery safety
-                       ▼
-          INDEX  (bundle.json + embeddings.json)
-   queryable by time / zone / object keyword /
-   semantic similarity (brute-force cosine)
-                       ▼
-   ──────────────── hand-off: static JSON + JPEGs ────────────────
-                       ▼
-          NEXT.JS DASHBOARD (Vercel)
-   Overview · Frame Log · Events · Alerts
-   + /api/chat → RAG Q&A over the demo day
-   + /analyze → live upload-your-own-video path
-```
+![Architecture and data flow diagram](./docs/architecture.png)
 
 The **offline half** (Python, batch) does the expensive work once and writes a static data bundle.
 The **online half** (Next.js, Vercel) is a read-mostly dashboard over that bundle, plus two dynamic
